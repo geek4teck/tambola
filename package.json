@@ -1,10 +1,10 @@
 {
   "name": "tambola",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "description": "Professional Tambola/Housie Game Standard Ticket Generator with CLI and comprehensive API",
   "main": "index.js",
   "bin": {
-    "tambola": "./bin/tambola.js"
+    "tambola": "bin/tambola.js"
   },
   "scripts": {
     "test": "jest",
@@ -23,7 +23,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/geek4teck/tambola.git"
+    "url": "git+https://github.com/geek4teck/tambola.git"
   },
   "bugs": {
     "url": "https://github.com/geek4teck/tambola/issues"

@@ -5,7 +5,7 @@
  * and draw sequences following official game rules.
  * 
  * @author Vishal Goyal
- * @version 4.1.0
+ * @version 4.2.0
  * @license ISC
  */
 

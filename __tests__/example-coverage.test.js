@@ -4,7 +4,7 @@
  * Tests for example module functions to ensure complete coverage
  * 
  * @author Vishal Goyal
- * @version 4.1.0
+ * @version 4.2.0
  * @license ISC
  */
 
