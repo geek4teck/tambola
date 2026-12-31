@@ -17,7 +17,7 @@ Each Tambola ticket consists of:
 
 ### Number Distribution Rules
 
-1. **Column 1**: Contains numbers 1-10 (only 1-9 in practice)
+1. **Column 1**: Contains numbers 1-10
 2. **Column 2**: Contains numbers 11-20
 3. **Column 3**: Contains numbers 21-30
 4. **Column 4**: Contains numbers 31-40

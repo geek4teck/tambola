@@ -1,7 +1,7 @@
 # 🎯 Tambola - Professional Tambola/Housie Ticket Generator
 
 [![npm version](https://img.shields.io/npm/v/tambola.svg)](https://www.npmjs.com/package/tambola)
-[![Build Status](https://img.shields.io/github/actions/workflow/status/geek4teck/tambola/build.yml?branch=main)](https://github.com/geek4teck/tambola/actions/workflows/build.yml)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/geek4teck/tambola/build.yml?branch=master)](https://github.com/geek4teck/tambola/actions/workflows/build.yml)
 [![Test Coverage](https://img.shields.io/badge/coverage-80%25-brightgreen)](https://github.com/geek4teck/tambola)
 [![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D16.0.0-brightgreen.svg)](https://nodejs.org/)
@@ -70,7 +70,7 @@ npx tambola ticket -c 5 -f json
 npx tambola sequence
 
 # Save to file
-npx tambola ticket -o my_tickets.json
+npx tambola ticket -f json -o my_tickets.json
 ```
 
 ## 🎮 Perfect For
@@ -238,8 +238,7 @@ Visit the [📚 Complete Documentation](docs/README.md) for detailed guides and 
 We welcome contributions! Whether you're fixing bugs, adding features, or improving documentation, your help is appreciated.
 
 - 📖 **[Contributing Guide](docs/CONTRIBUTING.md)** - How to contribute
-- 🐛 **[Report Issues](https://github.com/geek4teck/tambola/issues)** - Bug reports & feature requests
-- 💬 **[Discussions](https://github.com/geek4teck/tambola/discussions)** - Questions & community help
+- 🐛 **[Report Issues](https://github.com/geek4teck/tambola/issues)** - Bug reports, feature requests & questions
 
 ## 📄 License
 

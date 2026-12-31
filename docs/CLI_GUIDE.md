@@ -82,7 +82,7 @@ tambola ticket -f json
 tambola ticket -f json -p
 
 # Save to file
-tambola ticket -o tickets.json
+tambola ticket -f json -o tickets.json
 ```
 
 ### sequence
@@ -173,7 +173,7 @@ Saves output to a file instead of printing to console.
 
 ```bash
 # Save ticket to file
-tambola ticket -o my_ticket.json
+tambola ticket -f json -o my_ticket.json
 
 # Save sequence to CSV
 tambola sequence -f csv -o draw_sequence.csv
@@ -197,7 +197,7 @@ tambola sequence -f csv -o draw_sequence.csv
 
 ```json
 [
-  [4, 0, 22, 0, 0, 0, 61, 0, 83],
+  [4, 0, 22, 0, 44, 0, 61, 0, 83],
   [0, 0, 27, 36, 47, 0, 66, 72, 0],
   [0, 13, 0, 39, 0, 56, 0, 75, 86]
 ]
@@ -212,7 +212,7 @@ tambola sequence -f csv -o draw_sequence.csv
     0,
     22,
     0,
-    0,
+    44,
     0,
     61,
     0,
@@ -246,7 +246,7 @@ tambola sequence -f csv -o draw_sequence.csv
 ### CSV Format (Tickets)
 
 ```csv
-4,,22,,,,61,,83
+4,,22,,44,,61,,83
 ,,27,36,47,,66,72,
 ,13,,39,,56,,75,86
 ```
@@ -350,13 +350,13 @@ tambola ticket -c 101
 ### Invalid Format
 ```bash
 tambola ticket -f invalid
-# Error: Unknown format: invalid
+# Error: Unsupported format: invalid. Supported formats: table, json, csv
 ```
 
 ### File Write Errors
 ```bash
 tambola ticket -o /invalid/path/file.json
-# Error: Error saving to file: EACCES: permission denied
+# Error: Failed to save file: ENOENT: no such file or directory, open '/invalid/path/file.json'
 ```
 
 ### Unknown Command
@@ -392,7 +392,7 @@ echo "Testing sequence generation..."
 tambola sequence -c 1 -f json > /dev/null && echo "✓ Sequence generation works"
 
 echo "Testing file output..."
-tambola ticket -o test.json && rm test.json && echo "✓ File output works"
+tambola ticket -f json -o test.json && rm test.json && echo "✓ File output works"
 ```
 
 ### Integration with Node.js Scripts
@@ -446,7 +446,7 @@ alias event-tickets='tambola ticket -c 100 -f json -p'
    ls -la /path/to/directory
    
    # Use relative paths
-   tambola ticket -o ./ticket.json
+   tambola ticket -f json -o ./ticket.json
    ```
 
 3. **Invalid JSON output**
@@ -459,8 +459,8 @@ alias event-tickets='tambola ticket -c 100 -f json -p'
 
 1. **For large batches, use JSON format**
    ```bash
-   # Faster than table format for 100+ tickets
-   tambola ticket -c 1000 -f json -o tickets.json
+   # Up to 100 tickets per run
+   tambola ticket -c 100 -f json -o tickets.json
    ```
 
 2. **Use file output for large datasets**
