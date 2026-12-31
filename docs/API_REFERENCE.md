@@ -44,9 +44,14 @@ const sequence = tambola.getDrawSequence();
 
 ### generateTicket()
 
-Generates a valid Tambola ticket following all official game rules.
+Generates a valid Tambola ticket.
 
-**Signature:** `generateTicket(): Array<Array<number>>`
+**Signature:** `generateTicket(options?: { columns?: '1-10' | '1-9' }): Array<Array<number>>`
+
+**Parameters:**
+- `options.columns` (optional): the column layout, `'1-10'` (default) or `'1-9'`
+
+**Throws:** `RangeError` if `options.columns` is any other value
 
 **Returns:** A 3×9 array representing a Tambola ticket
 
@@ -54,7 +59,6 @@ Generates a valid Tambola ticket following all official game rules.
 - Creates a ticket with exactly 15 numbers (5 per row)
 - Ensures each column contains 1-3 numbers in the correct range
 - Maintains ascending order within each column
-- Follows all official Tambola ticket validation rules
 
 **Example:**
 ```javascript
@@ -70,16 +74,23 @@ console.log(ticket);
 
 **Ticket Structure:**
 - **Rows:** 3 rows, each containing exactly 5 numbers and 4 blanks (0)
-- **Columns:** 9 columns with numbers in specific ranges:
-  - Column 1: 1-10
-  - Column 2: 11-20
-  - Column 3: 21-30
-  - Column 4: 31-40
-  - Column 5: 41-50
-  - Column 6: 51-60
-  - Column 7: 61-70
-  - Column 8: 71-80
-  - Column 9: 81-90
+- **Columns:** 9 columns. Their ranges depend on `options.columns`:
+
+| Column | `'1-10'` (default) | `'1-9'` |
+| ------ | ------------------ | ------- |
+| 1      | 1-10               | 1-9     |
+| 2      | 11-20              | 10-19   |
+| 3      | 21-30              | 20-29   |
+| 4      | 31-40              | 30-39   |
+| 5      | 41-50              | 40-49   |
+| 6      | 51-60              | 50-59   |
+| 7      | 61-70              | 60-69   |
+| 8      | 71-80              | 70-79   |
+| 9      | 81-90              | 80-90   |
+
+```javascript
+const ticket = tambola.generateTicket({ columns: '1-9' });
+```
 
 ### getDrawSequence()
 
@@ -132,15 +143,12 @@ Draw sequences are 1D arrays containing all numbers 1-90 in random order:
 
 ## Error Handling
 
-The package is designed to be robust and handle edge cases gracefully:
-
-### No Exceptions
-- Functions never throw exceptions under normal circumstances
-- Invalid inputs are handled internally
-- Always returns valid data structures
+### Exceptions
+- `generateTicket()` throws a `RangeError` if `options.columns` is not `'1-10'` or `'1-9'`
+- `getDrawSequence()` takes no input and does not throw
 
 ### Validation
-- All generated tickets pass official Tambola validation rules
+- All generated tickets have 5 numbers per row and 1-3 per column
 - All sequences contain exactly 90 unique numbers
 - Numbers are always within valid ranges
 
