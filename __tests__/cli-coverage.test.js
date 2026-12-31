@@ -119,6 +119,20 @@ describe('CLI Module Coverage Tests', () => {
       expect(options.output).toBe(null);
     });
 
+    test('should reject an option in place of the output file name', () => {
+      const args = ['ticket', '-o', '--pretty', '-f', 'json'];
+
+      expect(() => parseOptions(args, 'ticket')).toThrow(
+        '--output needs a file name'
+      );
+    });
+
+    test('should accept an output file name starting with ./-', () => {
+      const options = parseOptions(['ticket', '-o', './-name.txt'], 'ticket');
+
+      expect(options.output).toBe('./-name.txt');
+    });
+
     test('should handle multiple options', () => {
       const args = ['ticket', '-c', '3', '-f', 'json', '-p', '-o', 'test.txt'];
       const options = parseOptions(args, 'ticket');
