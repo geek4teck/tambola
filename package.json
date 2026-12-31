@@ -57,6 +57,7 @@
     "index.js",
     "index.d.ts",
     "bin/",
+    "lib/",
     "example.js",
     "README.md",
     "LICENSE"

@@ -13,7 +13,7 @@ Tambola is also called Housie, or 90-ball bingo.
 - Every ticket has 15 numbers, 5 in each row and 1 to 3 in each column
 - Strips of 6 tickets that use every number from 1 to 90 exactly once
 - Two column layouts: 1-10, 11-20 ... 81-90 or 1-9, 10-19 ... 80-90
-- Command line output as a table, JSON or CSV
+- Command line output as a table, JSON, CSV or a page to print
 - TypeScript types included
 - No dependencies
 
@@ -81,6 +81,23 @@ npx tambola sequence                       # one draw sequence
 ```
 
 One command makes up to 100 tickets or 100 strips. Use the library if you need more.
+
+## Print tickets
+
+```bash
+npx tambola strip -c 10 -f html -t "Diwali Party" -o tickets.html
+```
+
+Open `tickets.html` in a browser and print it, or save it as a PDF. There are 6
+tickets on each sheet of A4 or US Letter paper, so a strip stays on one sheet.
+
+In code, `ticketsToHtml()` returns the same page as a string:
+
+```javascript
+const html = tambola.ticketsToHtml(tambola.generateStrip(), {
+  title: 'Diwali Party',
+});
+```
 
 ## Good to know
 

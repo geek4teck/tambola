@@ -13,6 +13,20 @@ export interface TicketOptions {
   columns?: '1-10' | '1-9';
 }
 
+export interface HtmlOptions {
+  /**
+   * Text printed on every ticket.
+   * @default 'Tambola'
+   */
+  title?: string;
+}
+
+/**
+ * Turns tickets into one HTML page that is ready to print, 6 on each sheet.
+ * Use `strips.flat()` to print several strips.
+ */
+export function ticketsToHtml(tickets: Ticket[], options?: HtmlOptions): string;
+
 /** Makes one ticket with 15 numbers, 5 in each row. */
 export function generateTicket(options?: TicketOptions): Ticket;
 

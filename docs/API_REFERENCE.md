@@ -10,6 +10,7 @@ The Tambola package provides a robust API for generating standard Tambola/Housie
 - [Basic Usage](#basic-usage)
 - [API Functions](#api-functions)
   - [generateTicket()](#generateticket)
+  - [ticketsToHtml()](#ticketstohtml)
   - [generateStrip()](#generatestrip)
   - [getDrawSequence()](#getdrawsequence)
 - [Data Structures](#data-structures)
@@ -109,6 +110,37 @@ console.log(ticket);
 const ticket = tambola.generateTicket({ columns: '1-9' });
 ```
 
+### ticketsToHtml()
+
+Turns tickets into one HTML page that is ready to print.
+
+**Signature:** `ticketsToHtml(tickets: Array<Array<Array<number>>>, options?: { title?: string }): string`
+
+**Parameters:**
+
+- `tickets`: a list of tickets. For several strips, pass `strips.flat()`
+- `options.title` (optional): the text printed on every ticket, `'Tambola'` by default
+
+**Returns:** A complete HTML document. It needs no other files and no internet connection
+
+**Throws:** `TypeError` if `tickets` is not a list with at least one ticket
+
+**Description:**
+
+- 6 tickets on each sheet of A4 or US Letter paper, with lines to cut along
+- Every ticket has the title and a number, starting at 1
+- The title is escaped, so it is safe to use text typed by a user
+
+**Example:**
+
+```javascript
+const fs = require('fs');
+
+const strips = [tambola.generateStrip(), tambola.generateStrip()];
+const html = tambola.ticketsToHtml(strips.flat(), { title: 'Diwali Party' });
+fs.writeFileSync('tickets.html', html); // 12 tickets on 2 sheets
+```
+
 ### generateStrip()
 
 Generates a strip: 6 tickets that use every number from 1 to 90 exactly once.
@@ -194,6 +226,7 @@ Draw sequences are 1D arrays containing all numbers 1-90 in random order:
 ### Exceptions
 
 - `generateTicket()` and `generateStrip()` throw a `RangeError` if `options.columns` is not `'1-10'` or `'1-9'`
+- `ticketsToHtml()` throws a `TypeError` if it does not get a list of tickets
 - `getDrawSequence()` takes no input and does not throw
 
 ### Validation

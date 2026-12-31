@@ -71,7 +71,8 @@ tambola ticket [options]
 **Options:**
 
 - `-c, --count <number>`: Number of tickets to generate (1-100, default: 1)
-- `-f, --format <format>`: Output format (table, json, csv, default: table)
+- `-f, --format <format>`: Output format (table, json, csv, html, default: table)
+- `-t, --title <text>`: Text on every ticket, for the html format
 - `--columns <layout>`: Column ranges (1-10 or 1-9, default: 1-10)
 - `-p, --pretty`: Pretty print JSON output
 - `-o, --output <file>`: Save output to file
@@ -181,6 +182,7 @@ Specifies the output format.
 - `table`: ASCII table format (default)
 - `json`: JSON array format
 - `csv`: Comma-separated values
+- `html`: A page to print, with 6 tickets on each sheet of A4 or US Letter paper
 
 **For Sequences:**
 
@@ -272,6 +274,14 @@ tambola sequence -f csv -o draw_sequence.csv
 4,,22,,44,,61,,83
 ,,27,36,47,,66,72,
 ,13,,39,,56,,75,86
+```
+
+### HTML Format (Tickets)
+
+One page to open in a browser and print, or save as a PDF. `--title` sets the text on every ticket.
+
+```bash
+tambola strip -c 10 -f html --title "Diwali Party" -o tickets.html
 ```
 
 ### Array Format (Sequences)
@@ -375,7 +385,7 @@ tambola ticket -c 101
 
 ```bash
 tambola ticket -f invalid
-# Error: Unsupported format: invalid. Supported formats: table, json, csv
+# Error: Unsupported format: invalid. Supported formats: table, json, csv, html
 ```
 
 ### File Write Errors
