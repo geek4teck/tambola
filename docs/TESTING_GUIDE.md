@@ -83,6 +83,7 @@ Tests the core functionality of the package:
 - **Module Exports**: Public API verification
 
 **Key Test Groups:**
+
 ```javascript
 describe('generateTicket()', () => {
   // Tests ticket structure and validation
@@ -107,6 +108,7 @@ Tests internal helper functions and validation logic:
 - **Internal Logic**: Algorithm correctness
 
 **Key Test Groups:**
+
 ```javascript
 describe('validateTambolaTicket', () => {
   // Tests ticket validation logic
@@ -131,6 +133,7 @@ Tests performance characteristics and memory usage:
 - **Memory Usage**: Memory leak detection
 
 **Key Test Groups:**
+
 ```javascript
 describe('Ticket Generation Performance', () => {
   // Tests generation speed and efficiency
@@ -151,6 +154,7 @@ Tests command-line interface functionality:
 - **Error Handling**: Invalid input handling
 
 **Key Test Groups:**
+
 ```javascript
 describe('Help and Version', () => {
   // Tests help and version commands
@@ -185,10 +189,10 @@ The package maintains strict coverage requirements:
 
 ```
 ----------|---------|----------|---------|---------|-------------------
-File      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+File      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
 ----------|---------|----------|---------|---------|-------------------
-All files |   85.71 |    70.58 |   85.71 |   88.46 |                   
- index.js |   85.71 |    70.58 |   85.71 |   88.46 | 28-35             
+All files |   85.71 |    70.58 |   85.71 |   88.46 |
+ index.js |   85.71 |    70.58 |   85.71 |   88.46 | 28-35
 ----------|---------|----------|---------|---------|-------------------
 ```
 
@@ -210,10 +214,10 @@ describe('Feature Name', () => {
   test('should do something specific', () => {
     // Arrange
     const input = 'test data';
-    
+
     // Act
     const result = functionUnderTest(input);
-    
+
     // Assert
     expect(result).toBe(expectedValue);
   });
@@ -241,13 +245,13 @@ test('test function', () => {});
 
 ```javascript
 // Use specific assertions
-expect(result).toBe(expectedValue);        // Exact equality
-expect(result).toEqual(expectedObject);    // Deep equality
-expect(result).toContain(expectedItem);    // Array/string contains
+expect(result).toBe(expectedValue); // Exact equality
+expect(result).toEqual(expectedObject); // Deep equality
+expect(result).toContain(expectedItem); // Array/string contains
 expect(result).toHaveLength(expectedLength); // Array/string length
-expect(result).toBeDefined();              // Not undefined
-expect(result).toBeTruthy();               // Truthy value
-expect(result).toBeFalsy();                // Falsy value
+expect(result).toBeDefined(); // Not undefined
+expect(result).toBeTruthy(); // Truthy value
+expect(result).toBeFalsy(); // Falsy value
 
 // Test for exceptions
 expect(() => {
@@ -263,7 +267,10 @@ expect(() => {
 
 ```javascript
 // Use test helpers for common data
-const { generateSampleTicket, generateSampleSequence } = require('./test-helpers');
+const {
+  generateSampleTicket,
+  generateSampleSequence,
+} = require('./test-helpers');
 
 describe('Ticket Validation', () => {
   test('should validate correct ticket', () => {
@@ -281,14 +288,14 @@ describe('Ticket Validation', () => {
 describe('Performance Tests', () => {
   test('should generate 1000 tickets within reasonable time', () => {
     const startTime = Date.now();
-    
+
     for (let i = 0; i < 1000; i++) {
       tambola.generateTicket();
     }
-    
+
     const endTime = Date.now();
     const duration = endTime - startTime;
-    
+
     expect(duration).toBeLessThan(2000); // Should complete within 2 seconds
   });
 });
@@ -299,20 +306,20 @@ describe('Performance Tests', () => {
 ```javascript
 test('should not cause memory leaks during extended use', () => {
   const initialMemory = process.memoryUsage().heapUsed;
-  
+
   // Generate many tickets
   for (let i = 0; i < 10000; i++) {
     tambola.generateTicket();
   }
-  
+
   // Force garbage collection if available
   if (global.gc) {
     global.gc();
   }
-  
+
   const finalMemory = process.memoryUsage().heapUsed;
   const memoryIncrease = finalMemory - initialMemory;
-  
+
   // Memory increase should be reasonable (less than 10MB)
   expect(memoryIncrease).toBeLessThan(10 * 1024 * 1024);
 });
@@ -323,12 +330,12 @@ test('should not cause memory leaks during extended use', () => {
 ```javascript
 test('should handle concurrent operations', () => {
   const promises = [];
-  
+
   // Generate 100 tickets concurrently
   for (let i = 0; i < 100; i++) {
     promises.push(Promise.resolve(tambola.generateTicket()));
   }
-  
+
   return Promise.all(promises).then(tickets => {
     expect(tickets).toHaveLength(100);
     tickets.forEach(ticket => {
@@ -418,12 +425,12 @@ describe('Ticket Generation', () => {
     // Setup before each test
     console.log('Setting up test...');
   });
-  
+
   afterEach(() => {
     // Cleanup after each test
     console.log('Cleaning up test...');
   });
-  
+
   test('should generate ticket', () => {
     // Test implementation
   });
@@ -477,52 +484,54 @@ describe('Ticket Generation Edge Cases', () => {
   test('should handle rapid successive calls', () => {
     const tickets = [];
     const iterations = 100;
-    
+
     // Generate many tickets rapidly
     for (let i = 0; i < iterations; i++) {
       tickets.push(tambola.generateTicket());
     }
-    
+
     // Verify all tickets are valid
     tickets.forEach((ticket, index) => {
       expect(ticket).toBeDefined();
       expect(Array.isArray(ticket)).toBe(true);
       expect(ticket.length).toBe(3);
       expect(ticket[0].length).toBe(9);
-      
+
       // Verify ticket structure
       ticket.forEach(row => {
         const numbersInRow = row.filter(cell => cell !== 0);
         expect(numbersInRow.length).toBe(5);
       });
     });
-    
+
     // Verify tickets are mostly unique
     const ticketStrings = tickets.map(t => JSON.stringify(t));
     const uniqueTickets = [...new Set(ticketStrings)];
     expect(uniqueTickets.length).toBeGreaterThan(iterations * 0.9);
   });
-  
+
   test('should maintain consistent performance', () => {
     const iterations = 1000;
     const times = [];
-    
+
     for (let i = 0; i < 10; i++) {
       const startTime = Date.now();
-      
+
       for (let j = 0; j < iterations; j++) {
         tambola.generateTicket();
       }
-      
+
       const endTime = Date.now();
       times.push(endTime - startTime);
     }
-    
+
     // Calculate average and variance
     const average = times.reduce((a, b) => a + b, 0) / times.length;
-    const variance = times.reduce((sum, time) => sum + Math.pow(time - average, 2), 0) / times.length;
+    const variance =
+      times.reduce((sum, time) => sum + Math.pow(time - average, 2), 0) /
+      times.length;
     const standardDeviation = Math.sqrt(variance);
-    
+
     // Performance should be consistent (low variance)
     expect(standardDeviation / average).toBeLessThan(0.2);
   });
@@ -532,7 +541,8 @@ describe('Ticket Generation Edge Cases', () => {
 ---
 
 **Next Steps:**
+
 - [API Reference](API_REFERENCE.md)
 - [CLI Guide](CLI_GUIDE.md)
 - [Game Rules](GAME_RULES.md)
-- [Contributing Guidelines](CONTRIBUTING.md) 
+- [Contributing Guidelines](CONTRIBUTING.md)

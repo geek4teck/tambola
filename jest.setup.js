@@ -1,8 +1,8 @@
 /**
  * @fileoverview Jest Setup Configuration
- * 
+ *
  * Global setup and configuration for Jest tests
- * 
+ *
  * @author Vishal Goyal
  * @version 4.4.0
  * @license MIT
@@ -34,7 +34,7 @@ afterAll(() => {
 global.testUtils = {
   /**
    * Creates a mock ticket for testing
-   * 
+   *
    * @returns {number[][]} Mock ticket
    */
   createMockTicket: () => [
@@ -45,55 +45,60 @@ global.testUtils = {
 
   /**
    * Creates a mock sequence for testing
-   * 
+   *
    * @returns {number[]} Mock sequence
    */
   createMockSequence: () => Array.from({ length: 90 }, (_, i) => i + 1),
 
   /**
    * Validates ticket structure
-   * 
+   *
    * @param {number[][]} ticket - Ticket to validate
    * @returns {boolean} True if valid
    */
-  validateTicketStructure: (ticket) => {
+  validateTicketStructure: ticket => {
     if (!Array.isArray(ticket) || ticket.length !== 3) return false;
-    
-    return ticket.every(row => 
-      Array.isArray(row) && row.length === 9 && 
-      row.every(cell => typeof cell === 'number' && cell >= 0 && cell <= 90)
+
+    return ticket.every(
+      row =>
+        Array.isArray(row) &&
+        row.length === 9 &&
+        row.every(cell => typeof cell === 'number' && cell >= 0 && cell <= 90)
     );
   },
 
   /**
    * Validates sequence structure
-   * 
+   *
    * @param {number[]} sequence - Sequence to validate
    * @returns {boolean} True if valid
    */
-  validateSequenceStructure: (sequence) => {
+  validateSequenceStructure: sequence => {
     if (!Array.isArray(sequence) || sequence.length !== 90) return false;
-    
+
     const uniqueNumbers = new Set(sequence);
-    return uniqueNumbers.size === 90 && 
-           sequence.every(num => typeof num === 'number' && num >= 1 && num <= 90);
+    return (
+      uniqueNumbers.size === 90 &&
+      sequence.every(num => typeof num === 'number' && num >= 1 && num <= 90)
+    );
   },
 
   /**
    * Counts non-zero numbers in a ticket
-   * 
+   *
    * @param {number[][]} ticket - Ticket to count
    * @returns {number} Count of non-zero numbers
    */
-  countTicketNumbers: (ticket) => {
-    return ticket.reduce((total, row) => 
-      total + row.filter(cell => cell !== 0).length, 0
+  countTicketNumbers: ticket => {
+    return ticket.reduce(
+      (total, row) => total + row.filter(cell => cell !== 0).length,
+      0
     );
   },
 
   /**
    * Gets numbers in a specific column
-   * 
+   *
    * @param {number[][]} ticket - Ticket to analyze
    * @param {number} columnIndex - Column index (0-8)
    * @returns {number[]} Numbers in the column
@@ -104,7 +109,7 @@ global.testUtils = {
 
   /**
    * Gets numbers in a specific row
-   * 
+   *
    * @param {number[][]} ticket - Ticket to analyze
    * @param {number} rowIndex - Row index (0-2)
    * @returns {number[]} Numbers in the row
@@ -121,14 +126,14 @@ expect.extend({
    */
   toBeValidTicket(received) {
     const isValid = global.testUtils.validateTicketStructure(received);
-    
+
     if (isValid) {
       return {
         message: () => `Expected ticket to be invalid, but it was valid`,
         pass: true,
       };
     }
-    
+
     return {
       message: () => `Expected ticket to be valid, but it was invalid`,
       pass: false,
@@ -140,14 +145,14 @@ expect.extend({
    */
   toBeValidSequence(received) {
     const isValid = global.testUtils.validateSequenceStructure(received);
-    
+
     if (isValid) {
       return {
         message: () => `Expected sequence to be invalid, but it was valid`,
         pass: true,
       };
     }
-    
+
     return {
       message: () => `Expected sequence to be valid, but it was invalid`,
       pass: false,
@@ -159,17 +164,18 @@ expect.extend({
    */
   toBeInRange(received, min, max) {
     const isInRange = received >= min && received <= max;
-    
+
     if (isInRange) {
       return {
-        message: () => `Expected ${received} to be outside range [${min}, ${max}]`,
+        message: () =>
+          `Expected ${received} to be outside range [${min}, ${max}]`,
         pass: true,
       };
     }
-    
+
     return {
       message: () => `Expected ${received} to be in range [${min}, ${max}]`,
       pass: false,
     };
   },
-}); 
+});

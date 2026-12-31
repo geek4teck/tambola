@@ -1,9 +1,9 @@
 /**
  * @fileoverview Tambola/Housie Ticket Generator
- * 
+ *
  * This module provides functionality to generate standard Tambola tickets
  * and draw sequences.
- * 
+ *
  * @author Vishal Goyal
  * @version 4.4.0
  * @license MIT
@@ -52,7 +52,7 @@ const DEFAULT_COLUMNS = '1-10';
 
 /**
  * Finds the column ranges for a layout name
- * 
+ *
  * @param {string} [columns='1-10'] - Layout name: '1-10' or '1-9'
  * @returns {{min: number, max: number}[]} Range of each of the 9 columns
  * @throws {RangeError} If the layout is not known
@@ -68,11 +68,11 @@ const getColumnRanges = (columns = DEFAULT_COLUMNS) => {
 
 /**
  * Generates a random integer between min and max (inclusive)
- * 
+ *
  * @param {number} min - Minimum value (inclusive)
  * @param {number} max - Maximum value (inclusive)
  * @returns {number} Random integer between min and max
- * 
+ *
  * @example
  * randomInteger(1, 10); // Returns a number between 1 and 10
  */
@@ -84,35 +84,35 @@ const randomInteger = (min, max) => {
 
 /**
  * Generates an array of unique random numbers
- * 
+ *
  * @param {number} min - Minimum value (inclusive)
  * @param {number} max - Maximum value (inclusive)
  * @param {number} count - Number of unique numbers to generate
  * @param {boolean} [sort=true] - Whether to sort the result
  * @returns {number[]} Array of unique random numbers
- * 
+ *
  * @example
  * generateUniqueRandomNumbers(1, 90, 5); // Returns 5 unique numbers between 1-90
  */
 const generateUniqueRandomNumbers = (min, max, count, sort = true) => {
   const numbers = new Set();
-  
+
   while (numbers.size < count) {
     const randomNum = randomInteger(min, max);
     numbers.add(randomNum);
   }
-  
+
   const result = Array.from(numbers);
   return sort ? result.sort((a, b) => a - b) : result;
 };
 
 /**
  * Returns a shuffled copy of an array (Fisher-Yates)
- * 
+ *
  * @param {Array} items - Items to shuffle
  * @returns {Array} New array with the same items in random order
  */
-const shuffle = (items) => {
+const shuffle = items => {
   const result = [...items];
 
   for (let i = result.length - 1; i > 0; i -= 1) {
@@ -125,54 +125,53 @@ const shuffle = (items) => {
 
 /**
  * Validates if a ticket follows Tambola rules
- * 
+ *
  * @param {number[][]} ticket - 3x9 ticket array
  * @returns {boolean} True if ticket needs regeneration, false if valid
- * 
+ *
  * @example
  * const ticket = [[1, 0, 21, 0, 0, 51, 0, 71, 81], ...];
  * const needsRegeneration = validateTicket(ticket);
  */
-const validateTicket = (ticket) => {
+const validateTicket = ticket => {
   for (let rowIndex = 0; rowIndex < TICKET_CONFIG.ROWS; rowIndex += 1) {
     const row = ticket[rowIndex];
     const blankCount = row.filter(cell => cell === 0).length;
-    
+
     if (blankCount !== TICKET_CONFIG.BLANKS_PER_ROW) {
       return true; // Needs regeneration
     }
   }
-  
+
   return false; // Valid ticket
 };
 
 /**
  * Creates an empty ticket template
- * 
+ *
  * @returns {number[][]} 3x9 array filled with zeros
  */
-const createEmptyTicket = () => {
-  return Array.from({ length: TICKET_CONFIG.ROWS }, () => 
+const createEmptyTicket = () =>
+  Array.from({ length: TICKET_CONFIG.ROWS }, () =>
     Array(TICKET_CONFIG.COLUMNS).fill(0)
   );
-};
 
 /**
  * Generates a valid Tambola ticket
- * 
+ *
  * The generated ticket will have:
  * - 3 rows and 9 columns
  * - Exactly 5 numbers per row
  * - Numbers in the column ranges of the chosen layout
  * - Numbers in ascending order within each column
  * - No duplicate numbers in any column
- * 
- * @param {Object} [options] - Ticket options
+ *
+ * @param {object} [options] - Ticket options
  * @param {string} [options.columns='1-10'] - Column layout: '1-10' (1-10, 11-20
  *   ... 81-90) or '1-9' (1-9, 10-19 ... 80-90)
  * @returns {number[][]} Valid 3x9 Tambola ticket
  * @throws {RangeError} If options.columns is not a known layout
- * 
+ *
  * @example
  * const ticket = generateTicket();
  * console.log(ticket);
@@ -182,11 +181,11 @@ const generateTicket = (options = {}) => {
   const columnRanges = getColumnRanges(options ? options.columns : undefined);
   let isValidTicket = false;
   let ticket;
-  
+
   while (!isValidTicket) {
     // Initialize ticket structure
     ticket = createEmptyTicket();
-    
+
     // Determine how many numbers each column will have (1-3): start with the
     // minimum, then add the rest to random columns that still have room
     const columnNumberCounts = Array(TICKET_CONFIG.COLUMNS).fill(
@@ -206,39 +205,39 @@ const generateTicket = (options = {}) => {
         numbersToPlace -= 1;
       }
     }
-    
+
     // Generate positions for numbers in each column
-    const columnPositions = columnNumberCounts.map(count => 
+    const columnPositions = columnNumberCounts.map(count =>
       generateUniqueRandomNumbers(0, 2, count)
     );
-    
+
     // Fill ticket with numbers
     columnPositions.forEach((positions, columnIndex) => {
       const { min, max } = columnRanges[columnIndex];
       const numbers = generateUniqueRandomNumbers(min, max, positions.length);
-      
+
       positions.forEach((rowIndex, numberIndex) => {
         ticket[rowIndex][columnIndex] = numbers[numberIndex];
       });
     });
-    
+
     // Validate ticket
     isValidTicket = !validateTicket(ticket);
   }
-  
+
   return ticket;
 };
 
 /**
  * Decides how many numbers each ticket of a strip has in each column
- * 
+ *
  * Every ticket starts with 1 number per column. The numbers left over are
  * shuffled and dealt out evenly, and dealt again if a column gets more than 3.
- * 
+ *
  * @param {number[]} columnSizes - How many numbers each column has in total
  * @returns {number[][]} Numbers per column (1-3) for each of the 6 tickets
  */
-const dealColumnCounts = (columnSizes) => {
+const dealColumnCounts = columnSizes => {
   const {
     TICKETS_PER_STRIP,
     COLUMNS,
@@ -265,11 +264,11 @@ const dealColumnCounts = (columnSizes) => {
 
 /**
  * Places the numbers of each column in random rows, with 5 numbers per row
- * 
+ *
  * @param {number[][]} columnNumbers - Numbers of each column, ascending
  * @returns {number[][]} Valid 3x9 Tambola ticket
  */
-const arrangeTicket = (columnNumbers) => {
+const arrangeTicket = columnNumbers => {
   let ticket;
 
   do {
@@ -291,15 +290,15 @@ const arrangeTicket = (columnNumbers) => {
 
 /**
  * Generates a strip: 6 tickets that use every number from 1 to 90 exactly once
- * 
+ *
  * Each number called in a game is therefore on exactly one ticket of the strip.
- * 
- * @param {Object} [options] - Strip options
+ *
+ * @param {object} [options] - Strip options
  * @param {string} [options.columns='1-10'] - Column layout: '1-10' (1-10, 11-20
  *   ... 81-90) or '1-9' (1-9, 10-19 ... 80-90)
  * @returns {number[][][]} Array of 6 valid 3x9 Tambola tickets
  * @throws {RangeError} If options.columns is not a known layout
- * 
+ *
  * @example
  * const strip = generateStrip();
  * console.log(strip.length); // 6
@@ -322,25 +321,24 @@ const generateStrip = (options = {}) => {
 
 /**
  * Generates a random draw sequence for Tambola game
- * 
+ *
  * Creates a shuffled array containing all numbers from 1 to 90,
  * which represents the order in which numbers will be called during the game.
- * 
+ *
  * @returns {number[]} Array of 90 numbers in random order
- * 
+ *
  * @example
  * const sequence = getDrawSequence();
  * console.log(sequence);
  * // Output: [37, 2, 89, 15, 73, 41, 8, 56, 23, ...]
  */
-const getDrawSequence = () => {
-  return generateUniqueRandomNumbers(
+const getDrawSequence = () =>
+  generateUniqueRandomNumbers(
     TICKET_CONFIG.MIN_NUMBER,
     TICKET_CONFIG.MAX_NUMBER,
     TICKET_CONFIG.MAX_NUMBER,
     false // Don't sort - keep random order
   );
-};
 
 // Export public API
 module.exports = {
@@ -348,4 +346,3 @@ module.exports = {
   generateStrip,
   getDrawSequence,
 };
-

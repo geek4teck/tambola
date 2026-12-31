@@ -11,13 +11,7 @@ module.exports = {
     'plugin:node/recommended',
     'prettier',
   ],
-  plugins: [
-    'import',
-    'jsdoc',
-    'jest',
-    'node',
-    'prettier',
-  ],
+  plugins: ['import', 'jsdoc', 'jest', 'node', 'prettier'],
   parserOptions: {
     ecmaVersion: 2022,
     sourceType: 'script',
@@ -25,16 +19,19 @@ module.exports = {
   rules: {
     // Prettier integration
     'prettier/prettier': 'error',
-    
+
     // Airbnb overrides for better code quality
     'no-console': 'off', // Allow console in CLI and examples
     'no-underscore-dangle': 'off', // Allow underscore dangle for private methods
     'class-methods-use-this': 'off', // Allow static methods
     'no-param-reassign': 'off', // Allow parameter reassignment when necessary
-    'prefer-destructuring': ['error', {
-      array: false,
-      object: true,
-    }],
+    'prefer-destructuring': [
+      'error',
+      {
+        array: false,
+        object: true,
+      },
+    ],
     'no-restricted-syntax': [
       'error',
       'ForInStatement',
@@ -43,28 +40,34 @@ module.exports = {
     ],
     'no-continue': 'off', // Allow continue statements
     'no-plusplus': 'off', // Allow increment/decrement operators
-    
+
     // Import rules
     'import/extensions': ['error', 'ignorePackages'],
     'import/prefer-default-export': 'off',
-    'import/no-extraneous-dependencies': ['error', {
-      devDependencies: [
-        '**/*.test.js',
-        '**/*.spec.js',
-        'jest.config.js',
-        '.eslintrc.js',
-      ],
-    }],
-    
-    // JSDoc rules
-    'jsdoc/require-jsdoc': ['error', {
-      publicOnly: true,
-      require: {
-        FunctionDeclaration: true,
-        MethodDefinition: true,
-        ClassDeclaration: true,
+    'import/no-extraneous-dependencies': [
+      'error',
+      {
+        devDependencies: [
+          '**/*.test.js',
+          '**/*.spec.js',
+          'jest.config.js',
+          '.eslintrc.js',
+        ],
       },
-    }],
+    ],
+
+    // JSDoc rules
+    'jsdoc/require-jsdoc': [
+      'error',
+      {
+        publicOnly: true,
+        require: {
+          FunctionDeclaration: true,
+          MethodDefinition: true,
+          ClassDeclaration: true,
+        },
+      },
+    ],
     'jsdoc/require-description': 'error',
     'jsdoc/require-param-description': 'error',
     'jsdoc/require-returns-description': 'error',
@@ -75,21 +78,21 @@ module.exports = {
     'jsdoc/valid-types': 'error',
     'jsdoc/no-defaults': 'off', // Keep "[columns='1-10']" in the comments
     'jsdoc/tag-lines': 'off',
-    
+
     // Node.js specific rules
     'node/no-unsupported-features/es-syntax': 'off', // Allow modern syntax
     'node/no-missing-import': 'off', // Allow relative imports
     'node/no-unpublished-import': 'off', // Allow dev dependencies in tests
-    
+
     // Jest rules
     'jest/no-disabled-tests': 'warn',
     'jest/no-focused-tests': 'error',
     'jest/no-identical-title': 'error',
     'jest/prefer-to-have-length': 'warn',
     'jest/valid-expect': 'error',
-    
+
     // Code quality rules
-    'complexity': ['warn', 25],
+    complexity: ['warn', 25],
     'max-depth': ['warn', 4],
     'max-params': ['warn', 4],
   },
@@ -129,4 +132,4 @@ module.exports = {
       tagNamePreference: { file: 'fileoverview' },
     },
   },
-}; 
+};

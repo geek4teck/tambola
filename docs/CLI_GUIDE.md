@@ -21,16 +21,19 @@ The Tambola package includes a powerful Command Line Interface (CLI) that allows
 ## Installation
 
 ### Global Installation
+
 ```bash
 npm install -g tambola
 ```
 
 ### Local Usage
+
 ```bash
 npx tambola [command] [options]
 ```
 
 ### From Project
+
 ```bash
 npm run cli -- [command] [options]
 ```
@@ -38,6 +41,7 @@ npm run cli -- [command] [options]
 ## Basic Usage
 
 ### Show Help
+
 ```bash
 tambola --help
 # or
@@ -45,6 +49,7 @@ tambola help
 ```
 
 ### Show Version
+
 ```bash
 tambola --version
 # or
@@ -58,11 +63,13 @@ tambola version
 Generates Tambola tickets in various formats.
 
 **Syntax:**
+
 ```bash
 tambola ticket [options]
 ```
 
 **Options:**
+
 - `-c, --count <number>`: Number of tickets to generate (1-100, default: 1)
 - `-f, --format <format>`: Output format (table, json, csv, default: table)
 - `--columns <layout>`: Column ranges (1-10 or 1-9, default: 1-10)
@@ -70,6 +77,7 @@ tambola ticket [options]
 - `-o, --output <file>`: Save output to file
 
 **Examples:**
+
 ```bash
 # Generate a single ticket in table format
 tambola ticket
@@ -92,6 +100,7 @@ tambola ticket -f json -o tickets.json
 Generates strips. A strip is 6 tickets that use every number from 1 to 90 exactly once.
 
 **Syntax:**
+
 ```bash
 tambola strip [options]
 ```
@@ -99,6 +108,7 @@ tambola strip [options]
 **Options:** the same as for `ticket`. `--count` is the number of strips (1-100, default: 1).
 
 **Examples:**
+
 ```bash
 # Generate one strip (6 tickets)
 tambola strip
@@ -117,17 +127,20 @@ As JSON, one strip is an array of 6 tickets, and several strips are an array of 
 Generates draw sequences in various formats.
 
 **Syntax:**
+
 ```bash
 tambola sequence [options]
 ```
 
 **Options:**
+
 - `-c, --count <number>`: Number of sequences to generate (1-100, default: 1)
 - `-f, --format <format>`: Output format (array, json, csv, default: array)
 - `-p, --pretty`: Pretty print JSON output
 - `-o, --output <file>`: Save output to file
 
 **Examples:**
+
 ```bash
 # Generate a single sequence
 tambola sequence
@@ -164,11 +177,13 @@ tambola sequence -c 5
 Specifies the output format.
 
 **For Tickets:**
+
 - `table`: ASCII table format (default)
 - `json`: JSON array format
 - `csv`: Comma-separated values
 
 **For Sequences:**
+
 - `array`: Array string format (default)
 - `json`: JSON array format
 - `csv`: Comma-separated values
@@ -245,39 +260,9 @@ tambola sequence -f csv -o draw_sequence.csv
 
 ```json
 [
-  [
-    4,
-    0,
-    22,
-    0,
-    44,
-    0,
-    61,
-    0,
-    83
-  ],
-  [
-    0,
-    0,
-    27,
-    36,
-    47,
-    0,
-    66,
-    72,
-    0
-  ],
-  [
-    0,
-    13,
-    0,
-    39,
-    0,
-    56,
-    0,
-    75,
-    86
-  ]
+  [4, 0, 22, 0, 44, 0, 61, 0, 83],
+  [0, 0, 27, 36, 47, 0, 66, 72, 0],
+  [0, 13, 0, 39, 0, 56, 0, 75, 86]
 ]
 ```
 
@@ -377,6 +362,7 @@ echo "Generated ticket: $TICKET"
 ## Error Handling
 
 ### Invalid Count
+
 ```bash
 tambola ticket -c 0
 # Error: Count must be between 1 and 100
@@ -386,18 +372,21 @@ tambola ticket -c 101
 ```
 
 ### Invalid Format
+
 ```bash
 tambola ticket -f invalid
 # Error: Unsupported format: invalid. Supported formats: table, json, csv
 ```
 
 ### File Write Errors
+
 ```bash
 tambola ticket -o /invalid/path/file.json
 # Error: Failed to save file: ENOENT: no such file or directory, open '/invalid/path/file.json'
 ```
 
 ### Unknown Command
+
 ```bash
 tambola unknown
 # Error: Unknown command: unknown
@@ -443,7 +432,9 @@ const ticketOutput = execSync('tambola ticket -f json', { encoding: 'utf8' });
 const ticket = JSON.parse(ticketOutput);
 
 // Generate sequence using CLI
-const sequenceOutput = execSync('tambola sequence -f json', { encoding: 'utf8' });
+const sequenceOutput = execSync('tambola sequence -f json', {
+  encoding: 'utf8',
+});
 const sequence = JSON.parse(sequenceOutput);
 
 console.log('Generated ticket:', ticket);
@@ -470,19 +461,21 @@ alias event-tickets='tambola ticket -c 100 -f json -p'
 ### Common Issues
 
 1. **Command not found**
+
    ```bash
    # Install globally
    npm install -g tambola
-   
+
    # Or use npx
    npx tambola ticket
    ```
 
 2. **Permission denied when saving files**
+
    ```bash
    # Check directory permissions
    ls -la /path/to/directory
-   
+
    # Use relative paths
    tambola ticket -f json -o ./ticket.json
    ```
@@ -496,6 +489,7 @@ alias event-tickets='tambola ticket -c 100 -f json -p'
 ### Performance Tips
 
 1. **For large batches, use JSON format**
+
    ```bash
    # Up to 100 tickets per run
    tambola ticket -c 100 -f json -o tickets.json
@@ -510,7 +504,8 @@ alias event-tickets='tambola ticket -c 100 -f json -p'
 ---
 
 **Next Steps:**
+
 - [API Reference](API_REFERENCE.md)
 - [Game Rules](GAME_RULES.md)
 - [Testing Guide](TESTING_GUIDE.md)
-- [Contributing Guidelines](CONTRIBUTING.md) 
+- [Contributing Guidelines](CONTRIBUTING.md)

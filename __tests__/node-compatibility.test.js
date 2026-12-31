@@ -3,9 +3,9 @@
  * Ensures the package works correctly across different Node.js versions
  */
 
-const tambola = require('../index.js');
 const path = require('path');
 const fs = require('fs');
+const tambola = require('../index.js');
 
 describe('Node.js Compatibility Tests', () => {
   describe('Basic Module Loading', () => {
@@ -36,13 +36,13 @@ describe('Node.js Compatibility Tests', () => {
     test('should not have global variable pollution', () => {
       // Test that variables are properly scoped
       const originalGlobals = Object.keys(global);
-      
+
       // Generate multiple tickets
       for (let i = 0; i < 10; i++) {
         tambola.generateTicket();
         tambola.getDrawSequence();
       }
-      
+
       const afterGlobals = Object.keys(global);
       expect(afterGlobals).toEqual(originalGlobals);
     });
@@ -70,7 +70,7 @@ describe('Node.js Compatibility Tests', () => {
   describe('Package.json Compatibility', () => {
     test('should have valid package.json structure', () => {
       const packageJson = require('../package.json');
-      
+
       expect(packageJson.name).toBe('tambola');
       expect(packageJson.version).toBeDefined();
       expect(packageJson.main).toBe('index.js');
@@ -97,9 +97,9 @@ describe('Node.js Compatibility Tests', () => {
         'index.js',
         'package.json',
         'bin/tambola.js',
-        'example.js'
+        'example.js',
       ];
-      
+
       requiredFiles.forEach(file => {
         expect(fs.existsSync(path.join(__dirname, '..', file))).toBe(true);
       });
@@ -124,7 +124,7 @@ describe('Node.js Compatibility Tests', () => {
     test('should work with const/let declarations', () => {
       expect(() => {
         const test = 'const';
-        let test2 = 'let';
+        const test2 = 'let';
         expect(test).toBe('const');
         expect(test2).toBe('let');
       }).not.toThrow();
@@ -143,11 +143,11 @@ describe('Node.js Compatibility Tests', () => {
     test('should work with current Node.js version', () => {
       const nodeVersion = process.version;
       console.log(`Testing with Node.js version: ${nodeVersion}`);
-      
+
       // Test that all basic functionality works
       const ticket = tambola.generateTicket();
       const sequence = tambola.getDrawSequence();
-      
+
       expect(ticket).toBeDefined();
       expect(sequence).toBeDefined();
       expect(Array.isArray(ticket)).toBe(true);
@@ -156,7 +156,7 @@ describe('Node.js Compatibility Tests', () => {
 
     test('should handle process.argv correctly', () => {
       expect(() => {
-        const argv = process.argv;
+        const { argv } = process;
         expect(Array.isArray(argv)).toBe(true);
         expect(argv.length).toBeGreaterThan(0);
       }).not.toThrow();
@@ -167,13 +167,13 @@ describe('Node.js Compatibility Tests', () => {
       const originalExit = process.exit;
       const mockExit = jest.fn();
       process.exit = mockExit;
-      
+
       expect(() => {
         // This should not actually exit in test environment
         if (false) process.exit(1);
       }).not.toThrow();
-      
+
       process.exit = originalExit;
     });
   });
-}); 
+});
