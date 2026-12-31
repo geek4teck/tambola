@@ -7,7 +7,7 @@
  * and draw sequences with multiple output formats.
  *
  * @author Vishal Goyal
- * @version 4.4.0
+ * @version 4.5.0
  * @license MIT
  */
 
