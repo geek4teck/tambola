@@ -107,7 +107,7 @@ const parseOptions = (args, command) => {
       case '--count':
       case '-c':
         if (nextArg && !Number.isNaN(Number(nextArg))) {
-          options.count = parseInt(nextArg, 10);
+          options.count = Number(nextArg);
           i += 1; // Skip next argument
         }
         break;
@@ -149,6 +149,10 @@ const validateOptions = (options, command) => {
   // Validate count
   if (options.count < CLI_CONFIG.MIN_COUNT || options.count > CLI_CONFIG.MAX_COUNT) {
     throw new Error(`Count must be between ${CLI_CONFIG.MIN_COUNT} and ${CLI_CONFIG.MAX_COUNT}`);
+  }
+
+  if (!Number.isInteger(options.count)) {
+    throw new Error('Count must be a whole number');
   }
 
   // Validate format based on command

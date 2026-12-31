@@ -105,6 +105,12 @@ describe('CLI Module Coverage Tests', () => {
       expect(options.count).toBe(1);
     });
 
+    test('should read count in exponent notation as its full value', () => {
+      const options = parseOptions(['ticket', '-c', '1e2'], 'ticket');
+
+      expect(options.count).toBe(100);
+    });
+
     test('should handle missing format value', () => {
       const args = ['ticket', '-f'];
       const options = parseOptions(args, 'ticket');
@@ -149,6 +155,22 @@ describe('CLI Module Coverage Tests', () => {
       const options = { count: 101, format: 'table', pretty: false, output: null };
       
       expect(() => validateOptions(options, 'ticket')).toThrow('Count must be between 1 and 100');
+    });
+
+    test('should reject a fractional count', () => {
+      const options = parseOptions(['ticket', '-c', '2.9'], 'ticket');
+
+      expect(() => validateOptions(options, 'ticket')).toThrow(
+        'Count must be a whole number'
+      );
+    });
+
+    test('should reject an infinite count', () => {
+      const options = parseOptions(['ticket', '-c', 'Infinity'], 'ticket');
+
+      expect(() => validateOptions(options, 'ticket')).toThrow(
+        'Count must be between 1 and 100'
+      );
     });
 
     test('should reject unsupported ticket format', () => {
