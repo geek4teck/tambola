@@ -6,6 +6,8 @@ Notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [4.3.0] - 2026-12-31
+
 ### Added
 
 - `generateTicket({ columns: '1-9' })` and `tambola ticket --columns 1-9` make
@@ -40,5 +42,6 @@ Notable changes to this project are listed here. The format follows
 Versions before 4.2.0 are listed on
 [npm](https://www.npmjs.com/package/tambola?activeTab=versions).
 
-[Unreleased]: https://github.com/geek4teck/tambola/compare/v4.2.0...master
+[Unreleased]: https://github.com/geek4teck/tambola/compare/v4.3.0...master
+[4.3.0]: https://github.com/geek4teck/tambola/releases/tag/v4.3.0
 [4.2.0]: https://github.com/geek4teck/tambola/releases/tag/v4.2.0
