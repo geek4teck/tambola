@@ -164,6 +164,20 @@ describe('Tambola Package Tests', () => {
       }
     });
 
+    test('should use every documented column size from 1 to 3', () => {
+      const columnSizes = new Set();
+
+      for (let i = 0; i < 1000; i += 1) {
+        const ticket = tambola.generateTicket();
+
+        for (let col = 0; col < 9; col += 1) {
+          columnSizes.add(ticket.filter(row => row[col] !== 0).length);
+        }
+      }
+
+      expect([...columnSizes].sort()).toEqual([1, 2, 3]);
+    });
+
     test('should have correct number distribution across columns', () => {
       const ticket = tambola.generateTicket();
       
