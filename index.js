@@ -133,13 +133,25 @@ const generateTicket = () => {
     // Initialize ticket structure
     ticket = createEmptyTicket();
     
-    // Determine how many numbers each column will have (1-3)
-    const columnNumberCounts = Array(TICKET_CONFIG.COLUMNS).fill(2);
-    const columnsWithOneNumber = generateUniqueRandomNumbers(0, 8, 3);
-    
-    columnsWithOneNumber.forEach(columnIndex => {
-      columnNumberCounts[columnIndex] = 1;
-    });
+    // Determine how many numbers each column will have (1-3): start with the
+    // minimum, then add the rest to random columns that still have room
+    const columnNumberCounts = Array(TICKET_CONFIG.COLUMNS).fill(
+      TICKET_CONFIG.NUMBERS_PER_COLUMN_MIN
+    );
+    let numbersToPlace =
+      TICKET_CONFIG.ROWS * TICKET_CONFIG.NUMBERS_PER_ROW -
+      TICKET_CONFIG.COLUMNS * TICKET_CONFIG.NUMBERS_PER_COLUMN_MIN;
+
+    while (numbersToPlace > 0) {
+      const columnIndex = randomInteger(0, TICKET_CONFIG.COLUMNS - 1);
+
+      if (
+        columnNumberCounts[columnIndex] < TICKET_CONFIG.NUMBERS_PER_COLUMN_MAX
+      ) {
+        columnNumberCounts[columnIndex] += 1;
+        numbersToPlace -= 1;
+      }
+    }
     
     // Generate positions for numbers in each column
     const columnPositions = columnNumberCounts.map(count => 
