@@ -168,12 +168,10 @@ describe('Node.js Compatibility Tests', () => {
       const mockExit = jest.fn();
       process.exit = mockExit;
 
-      expect(() => {
-        // This should not actually exit in test environment
-        if (false) process.exit(1);
-      }).not.toThrow();
-
+      process.exit(1);
       process.exit = originalExit;
+
+      expect(mockExit).toHaveBeenCalledWith(1);
     });
   });
 });

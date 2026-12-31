@@ -38,6 +38,7 @@ module.exports = {
       'LabeledStatement',
       'WithStatement',
     ],
+    'no-loop-func': 'off', // Callbacks in loops here run right away
     'no-continue': 'off', // Allow continue statements
     'no-plusplus': 'off', // Allow increment/decrement operators
 
@@ -104,6 +105,8 @@ module.exports = {
       },
       rules: {
         'jsdoc/require-jsdoc': 'off',
+        'global-require': 'off', // Some tests check that loading works
+        'no-process-exit': 'off', // Only called while mocked
         'jest/expect-expect': [
           'warn',
           { assertFunctionNames: ['expect', 'expect*'] },

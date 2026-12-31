@@ -64,14 +64,9 @@ describe('Tambola Package Tests', () => {
     test('should not have any numbers outside valid range (1-90)', () => {
       const ticket = tambola.generateTicket();
 
-      ticket.forEach(row => {
-        row.forEach(cell => {
-          if (cell !== 0) {
-            expect(cell).toBeGreaterThanOrEqual(1);
-            expect(cell).toBeLessThanOrEqual(90);
-          }
-        });
-      });
+      const numbers = ticket.flat().filter(cell => cell !== 0);
+      expect(Math.min(...numbers)).toBeGreaterThanOrEqual(1);
+      expect(Math.max(...numbers)).toBeLessThanOrEqual(90);
     });
   });
 

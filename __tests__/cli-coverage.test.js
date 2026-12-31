@@ -8,7 +8,6 @@
  * @license MIT
  */
 
-const fs = require('fs');
 const {
   parseOptions,
   validateOptions,

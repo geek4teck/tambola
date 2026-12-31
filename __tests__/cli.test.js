@@ -163,7 +163,7 @@ describe('CLI Tests', () => {
       expect(result.code).toBe(0);
       const numbers = result.stdout.trim().split(',');
       expect(numbers).toHaveLength(90);
-      expect(numbers.every(n => !isNaN(parseInt(n)))).toBe(true);
+      expect(numbers.every(n => /^\d+$/.test(n))).toBe(true);
     });
   });
 

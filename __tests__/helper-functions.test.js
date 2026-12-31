@@ -4,7 +4,7 @@ const {
   validateDrawSequence,
   generateSampleTicket,
   generateSampleDrawSequence,
-} = require('./test-helpers');
+} = require('./test-helpers.js');
 
 describe('Helper Functions Tests', () => {
   describe('validateTambolaTicket', () => {
@@ -219,15 +219,11 @@ describe('Internal Logic Tests', () => {
 
       tickets.forEach(ticket => {
         for (let col = 0; col < 9; col++) {
-          for (let row = 0; row < 3; row++) {
-            const num = ticket[row][col];
-            if (num !== 0) {
-              const expectedMin = col === 0 ? 1 : col * 10 + 1;
-              const expectedMax = col === 8 ? 90 : col * 10 + 10;
-              expect(num).toBeGreaterThanOrEqual(expectedMin);
-              expect(num).toBeLessThanOrEqual(expectedMax);
-            }
-          }
+          const numbers = ticket.map(row => row[col]).filter(num => num !== 0);
+          const expectedMin = col * 10 + 1;
+          const expectedMax = col * 10 + 10;
+          expect(Math.min(...numbers)).toBeGreaterThanOrEqual(expectedMin);
+          expect(Math.max(...numbers)).toBeLessThanOrEqual(expectedMax);
         }
       });
     });
