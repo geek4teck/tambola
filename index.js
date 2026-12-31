@@ -66,6 +66,9 @@ const getColumnRanges = (columns = DEFAULT_COLUMNS) => {
   return COLUMN_RANGES[columns];
 };
 
+// Where the randomness comes from. withSeed() swaps it while it generates
+let random = () => Math.random();
+
 /**
  * Generates a random integer between min and max (inclusive)
  *
@@ -79,7 +82,7 @@ const getColumnRanges = (columns = DEFAULT_COLUMNS) => {
 const randomInteger = (min, max) => {
   const minCeiled = Math.ceil(min);
   const maxFloored = Math.floor(max);
-  return Math.floor(Math.random() * (maxFloored - minCeiled + 1)) + minCeiled;
+  return Math.floor(random() * (maxFloored - minCeiled + 1)) + minCeiled;
 };
 
 /**
@@ -340,9 +343,92 @@ const getDrawSequence = () =>
     false // Don't sort - keep random order
   );
 
+/**
+ * Creates a repeatable replacement for Math.random()
+ *
+ * The seed text is mixed into four 32-bit numbers (cyrb128), which start the
+ * sfc32 generator. Both are small, public domain algorithms.
+ *
+ * @param {string} seed - Any text
+ * @returns {() => number} Function that returns the next number from 0 to 1
+ */
+const createSeededRandom = seed => {
+  /* eslint-disable no-bitwise */
+  let a = 1779033703;
+  let b = 3144134277;
+  let c = 1013904242;
+  let d = 2773480762;
+
+  for (let i = 0; i < seed.length; i += 1) {
+    const code = seed.charCodeAt(i);
+    a = b ^ Math.imul(a ^ code, 597399067);
+    b = c ^ Math.imul(b ^ code, 2869860233);
+    c = d ^ Math.imul(c ^ code, 951274213);
+    d = a ^ Math.imul(d ^ code, 2716044179);
+  }
+
+  const next = () => {
+    const sum = (((a + b) | 0) + d) | 0;
+    d = (d + 1) | 0;
+    a = b ^ (b >>> 9);
+    b = (c + (c << 3)) | 0;
+    c = (c << 21) | (c >>> 11);
+    c = (c + sum) | 0;
+    return (sum >>> 0) / 4294967296;
+  };
+  /* eslint-enable no-bitwise */
+
+  // The first numbers of similar seeds are similar, so skip them
+  for (let i = 0; i < 20; i += 1) next();
+  return next;
+};
+
+/**
+ * Makes tickets and draws that can be repeated: the same seed gives the same
+ * results in the same order
+ *
+ * Anyone who knows the seed can work out the draw, so keep it private until the
+ * game is over.
+ *
+ * @param {string|number} seed - Any text or number, such as 'diwali-2027'
+ * @returns {object} generateTicket(), generateStrip() and getDrawSequence(),
+ *   working from the seed
+ * @throws {TypeError} If seed is not a string or a finite number
+ *
+ * @example
+ * const game = withSeed('diwali-2027');
+ * const ticket = game.generateTicket();
+ * const sequence = game.getDrawSequence();
+ */
+const withSeed = seed => {
+  if (typeof seed !== 'string' && !Number.isFinite(seed)) {
+    throw new TypeError('seed must be a string or a number');
+  }
+
+  const seededRandom = createSeededRandom(String(seed));
+  const useSeed =
+    generate =>
+    (...args) => {
+      const previous = random;
+      random = seededRandom;
+      try {
+        return generate(...args);
+      } finally {
+        random = previous;
+      }
+    };
+
+  return {
+    generateTicket: useSeed(generateTicket),
+    generateStrip: useSeed(generateStrip),
+    getDrawSequence: useSeed(getDrawSequence),
+  };
+};
+
 // Export public API
 module.exports = {
   generateTicket,
   generateStrip,
   getDrawSequence,
+  withSeed,
 };

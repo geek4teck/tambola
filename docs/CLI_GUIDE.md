@@ -210,6 +210,16 @@ Chooses the column ranges of a ticket. It applies to the `ticket` and `strip` co
 tambola ticket --columns 1-9
 ```
 
+### Seed Option (`--seed`)
+
+Gives the same output again for the same text and the same other options. It works for tickets, strips and sequences.
+
+```bash
+tambola strip -c 10 --seed diwali-2027
+```
+
+Keep the seed private until the game is over, because anyone who knows it can repeat the output.
+
 ### Pretty Option (`-p, --pretty`)
 
 Enables pretty printing for JSON output.
