@@ -127,7 +127,7 @@ Draw sequences are 1D arrays containing all numbers 1-90 in random order:
 
 ```javascript
 // Example sequence
-[ 37, 2, 89, 15, 73, 41, 8, 56, 23, 91, ... ]
+[ 37, 2, 89, 15, 73, 41, 8, 56, 23, 90, ... ]
 ```
 
 ## Error Handling

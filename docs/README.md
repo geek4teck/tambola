@@ -95,7 +95,7 @@ For bugs or feature requests:
 For general questions:
 - Check the [API Reference](API_REFERENCE.md) for usage examples
 - Review the [Game Rules](GAME_RULES.md) for game-specific questions
-- [Create a discussion](https://github.com/geek4teck/tambola/discussions) for community help
+- [Create an issue](https://github.com/geek4teck/tambola/issues) if you are still stuck
 
 ## 🎉 Contributing to Documentation
 

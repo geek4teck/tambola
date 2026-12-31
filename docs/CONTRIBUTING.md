@@ -451,7 +451,6 @@ The project uses GitHub Actions for automated releases:
 ### Communication Channels
 
 - **GitHub Issues**: For bugs and feature requests
-- **GitHub Discussions**: For questions and general discussion
 - **Pull Requests**: For code contributions
 
 ### Resources
