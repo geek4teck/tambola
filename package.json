@@ -3,6 +3,7 @@
   "version": "4.4.0",
   "description": "Generate Tambola (Housie, 90-ball bingo) tickets and draw sequences in Node.js or from the command line",
   "main": "index.js",
+  "types": "index.d.ts",
   "bin": {
     "tambola": "bin/tambola.js"
   },
@@ -10,6 +11,7 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
+    "test:types": "tsc -p __tests__/types",
     "test:ci": "jest --ci --coverage --watchAll=false",
     "lint": "eslint . --ext .js",
     "lint:fix": "eslint . --ext .js --fix",
@@ -19,7 +21,7 @@
     "cli": "node bin/tambola.js",
     "prepare": "husky install",
     "precommit": "lint-staged",
-    "validate": "npm run lint && npm run format:check && npm run test:ci"
+    "validate": "npm run lint && npm run format:check && npm run test:types && npm run test:ci"
   },
   "repository": {
     "type": "git",
@@ -53,6 +55,7 @@
   },
   "files": [
     "index.js",
+    "index.d.ts",
     "bin/",
     "example.js",
     "README.md",
@@ -70,7 +73,8 @@
     "husky": "^9.0.11",
     "jest": "^29.7.0",
     "lint-staged": "^16.2.7",
-    "prettier": "^3.2.5"
+    "prettier": "^3.2.5",
+    "typescript": "^5.9.3"
   },
   "lint-staged": {
     "*.js": [

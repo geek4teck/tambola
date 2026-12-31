@@ -14,6 +14,7 @@ Tambola is also called Housie, or 90-ball bingo.
 - Strips of 6 tickets that use every number from 1 to 90 exactly once
 - Two column layouts: 1-10, 11-20 ... 81-90 or 1-9, 10-19 ... 80-90
 - Command line output as a table, JSON or CSV
+- TypeScript types included
 - No dependencies
 
 ## Install

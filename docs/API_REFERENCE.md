@@ -43,6 +43,16 @@ const ticket = tambola.generateTicket();
 const sequence = tambola.getDrawSequence();
 ```
 
+### TypeScript
+
+The types are part of the package, so there is nothing else to install.
+
+```typescript
+import { generateTicket, type Ticket } from 'tambola';
+
+const ticket: Ticket = generateTicket({ columns: '1-9' });
+```
+
 ## API Functions
 
 ### generateTicket()

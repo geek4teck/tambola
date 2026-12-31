@@ -28,6 +28,9 @@ jobs:
           npm run lint -- --max-warnings 0
           npm run format:check
 
+      - name: Check TypeScript types
+        run: npm run test:types
+
   test:
     runs-on: ubuntu-latest
     
