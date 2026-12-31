@@ -79,7 +79,7 @@ Tests the core functionality of the package:
 - **Ticket Generation**: Structure, validation, uniqueness
 - **Draw Sequence Generation**: Completeness, randomness
 - **Edge Cases**: Multiple rapid calls, stress testing
-- **Game Rules**: Official Tambola rule compliance
+- **Game Rules**: Ticket structure and column ranges
 - **Module Exports**: Public API verification
 
 **Key Test Groups:**

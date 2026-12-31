@@ -4,7 +4,9 @@
 
 Tambola (also known as Housie) is a popular number-based game of chance that originated in the United Kingdom and is widely played in India and other countries. The game is similar to Bingo but uses a 3x9 grid ticket with numbers from 1-90.
 
-## Official Game Rules
+There is no single official rule book. These are the common rules, and organisers often change the prizes and patterns.
+
+## Game Rules
 
 ### Ticket Structure
 
@@ -17,15 +19,19 @@ Each Tambola ticket consists of:
 
 ### Number Distribution Rules
 
-1. **Column 1**: Contains numbers 1-10
-2. **Column 2**: Contains numbers 11-20
-3. **Column 3**: Contains numbers 21-30
-4. **Column 4**: Contains numbers 31-40
-5. **Column 5**: Contains numbers 41-50
-6. **Column 6**: Contains numbers 51-60
-7. **Column 7**: Contains numbers 61-70
-8. **Column 8**: Contains numbers 71-80
-9. **Column 9**: Contains numbers 81-90
+Two column layouts are in use. This package makes both, with 1-10 as the default:
+
+| Column | 1-10 layout | 1-9 layout |
+| ------ | ----------- | ---------- |
+| 1      | 1-10        | 1-9        |
+| 2      | 11-20       | 10-19      |
+| 3      | 21-30       | 20-29      |
+| 4      | 31-40       | 30-39      |
+| 5      | 41-50       | 40-49      |
+| 6      | 51-60       | 50-59      |
+| 7      | 61-70       | 60-69      |
+| 8      | 71-80       | 70-79      |
+| 9      | 81-90       | 80-90      |
 
 ### Ticket Validation Rules
 
@@ -135,14 +141,6 @@ Each Tambola ticket consists of:
 - Team-based prizes
 - Professional conduct rules
 
-## Official Sources
-
-These rules are based on:
-- **International Tambola Federation** guidelines
-- **Indian Tambola Association** standards
-- **UK Housie Association** rules
-- **World Tambola Council** regulations
-
 ## Legal Considerations
 
 1. **Gambling Laws**: Check local gambling regulations
@@ -180,17 +178,4 @@ These rules are based on:
 
 ---
 
-*This document provides comprehensive rules for Tambola/Housie games. Always refer to local regulations and organizer-specific rules for official tournaments and events.*
-
-## References
-
-- [International Tambola Federation](https://www.tambola.org)
-- [Indian Tambola Association](https://www.indiantambola.org)
-- [UK Housie Association](https://www.housie.org.uk)
-- [World Tambola Council](https://www.worldtambola.org)
-
----
-
-**Last Updated**: December 2024  
-**Version**: 1.0  
-**Source**: Official Tambola/Housie governing bodies 
+*Check your local regulations and the organiser's own rules before an event.*

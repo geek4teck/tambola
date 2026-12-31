@@ -10,7 +10,7 @@ Welcome to the comprehensive documentation for the Tambola package! This documen
 - **[CLI Guide](CLI_GUIDE.md)** - Command-line interface usage
 
 ### 🎯 Game Information
-- **[Game Rules](GAME_RULES.md)** - Official Tambola/Housie game rules and guidelines
+- **[Game Rules](GAME_RULES.md)** - How to play Tambola/Housie, and the two ticket layouts
 
 ### 🛠️ Development
 - **[Testing Guide](TESTING_GUIDE.md)** - Comprehensive testing documentation
@@ -36,13 +36,13 @@ Welcome to the comprehensive documentation for the Tambola package! This documen
 
 ## 🎯 Package Overview
 
-The Tambola package is a robust, well-tested Node.js module for generating standard Tambola/Housie tickets and draw sequences. It follows all official game rules and provides both programmatic and command-line interfaces.
+The Tambola package is a robust, well-tested Node.js module for generating standard Tambola/Housie tickets and draw sequences. It provides both programmatic and command-line interfaces.
 
 ### Key Features
-- ✅ **Official Compliance**: Follows all Tambola/Housie game rules
+- ✅ **Two Column Layouts**: 1-10, 11-20 ... 81-90 or 1-9, 10-19 ... 80-90
 - ✅ **High Performance**: Generates 1000+ tickets per second
 - ✅ **Zero Dependencies**: Lightweight and fast
-- ✅ **Comprehensive Testing**: 84+ tests with 80%+ coverage
+- ✅ **Comprehensive Testing**: Runs on Node.js 16, 18, 20 and 22 for every change
 - ✅ **CLI Support**: Command-line interface for quick generation
 - ✅ **Multiple Formats**: JSON, CSV, and table output formats
 - ✅ **Cross-Platform**: Works on all Node.js platforms
@@ -68,7 +68,7 @@ docs/
 ├── README.md              # This file - Documentation index
 ├── API_REFERENCE.md       # Complete API documentation
 ├── CLI_GUIDE.md          # Command-line interface guide
-├── GAME_RULES.md         # Official game rules
+├── GAME_RULES.md         # Game rules
 ├── TESTING_GUIDE.md      # Testing documentation
 └── CONTRIBUTING.md       # Contributing guidelines
 ```
@@ -108,7 +108,7 @@ We welcome contributions to improve the documentation! See the [Contributing Gui
 
 ## 📄 License
 
-This documentation is part of the Tambola package and is licensed under the [ISC License](../LICENSE).
+This documentation is part of the Tambola package and is licensed under the [MIT License](../LICENSE).
 
 ---
 
