@@ -7,7 +7,7 @@
  * and draw sequences with multiple output formats.
  * 
  * @author Vishal Goyal
- * @version 4.3.0
+ * @version 4.4.0
  * @license MIT
  */
 
@@ -50,12 +50,13 @@ Usage:
 
 Commands:
   ticket [options]     Generate tambola tickets
+  strip [options]      Generate strips of 6 tickets that use 1-90 once
   sequence [options]   Generate draw sequence
   help                 Show this help message
   version              Show version
 
-Options for ticket command:
-  --count, -c <number>    Number of tickets to generate (1-100, default: 1)
+Options for ticket and strip commands:
+  --count, -c <number>    Number of tickets or strips (1-100, default: 1)
   --format, -f <format>   Output format: table, json, csv (default: table)
   --columns <layout>      Column ranges: 1-10 (1-10, 11-20 ... 81-90, default)
                           or 1-9 (1-9, 10-19 ... 80-90)
@@ -73,6 +74,7 @@ Examples:
   tambola ticket -c 5              # Generate 5 tickets
   tambola ticket -f json -p        # Generate 1 ticket in pretty JSON
   tambola ticket --columns 1-9     # Use 1-9, 10-19 ... 80-90 columns
+  tambola strip                    # Generate 6 tickets that use 1-90 once
   tambola sequence -c 3            # Generate 3 draw sequences
   tambola sequence -f csv -o draw.csv  # Save sequence to CSV file
 
@@ -174,7 +176,7 @@ const validateOptions = (options, command) => {
   const isSequence = command === 'sequence' || command === 'sequences';
 
   if (isSequence && options.columns) {
-    throw new Error('--columns only applies to tickets');
+    throw new Error('--columns only applies to tickets and strips');
   }
 
   // Validate format based on command
@@ -317,6 +319,53 @@ const generateTickets = (options) => {
 };
 
 /**
+ * Generates and formats strips of 6 tickets based on options
+ * 
+ * @param {Object} options - CLI options
+ * @returns {string} Formatted output string
+ * 
+ * @example
+ * const output = generateStrips({ count: 1, format: 'table' });
+ */
+const generateStrips = (options) => {
+  const strips = Array.from({ length: options.count }, () =>
+    tambola.generateStrip({ columns: options.columns })
+  );
+
+  if (options.format === 'json') {
+    const jsonData = options.count === 1 ? strips[0] : strips;
+    return options.pretty
+      ? JSON.stringify(jsonData, null, 2)
+      : JSON.stringify(jsonData);
+  }
+
+  const tickets = strips.flatMap((strip, stripIndex) =>
+    strip.map((ticket, ticketIndex) => ({
+      ticket,
+      label:
+        options.count === 1
+          ? `Ticket ${ticketIndex + 1}`
+          : `Strip ${stripIndex + 1}, Ticket ${ticketIndex + 1}`,
+    }))
+  );
+
+  switch (options.format) {
+    case 'table':
+      return tickets
+        .map(({ ticket, label }) => `\n📋 ${label}:\n${formatTicketAsTable(ticket)}`)
+        .join('\n');
+
+    case 'csv':
+      return tickets
+        .map(({ ticket, label }) => `${label}\n${formatTicketAsCSV(ticket)}`)
+        .join('\n\n');
+
+    default:
+      throw new Error(`Unsupported format: ${options.format}`);
+  }
+};
+
+/**
  * Generates and formats sequences based on options
  * 
  * @param {Object} options - CLI options
@@ -388,6 +437,11 @@ const main = () => {
         output = generateTickets(options);
         break;
         
+      case 'strip':
+      case 'strips':
+        output = generateStrips(options);
+        break;
+        
       case 'sequence':
       case 'sequences':
         output = generateSequences(options);
@@ -425,5 +479,6 @@ module.exports = {
   formatTicketAsTable,
   formatSequenceAsArray,
   generateTickets,
+  generateStrips,
   generateSequences,
 }; 

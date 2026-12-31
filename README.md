@@ -11,6 +11,7 @@ Tambola is also called Housie, or 90-ball bingo.
 ![A Tambola ticket with 3 rows, 9 columns and 15 numbers](https://raw.githubusercontent.com/geek4teck/tambola/master/docs/images/ticket.png)
 
 - Every ticket has 15 numbers, 5 in each row and 1 to 3 in each column
+- Strips of 6 tickets that use every number from 1 to 90 exactly once
 - Two column layouts: 1-10, 11-20 ... 81-90 or 1-9, 10-19 ... 80-90
 - Command line output as a table, JSON or CSV
 - No dependencies
@@ -56,6 +57,17 @@ const ticket = tambola.generateTicket({ columns: '1-9' });
 
 `'1-9'` is the usual layout for 90-ball bingo tickets.
 
+### Generate a strip
+
+A strip is 6 tickets that use every number from 1 to 90 exactly once. Whatever
+number is called, it is on exactly one ticket of the strip.
+
+```javascript
+const strip = tambola.generateStrip(); // an array of 6 tickets
+```
+
+It takes the same `columns` option.
+
 ## Use it from the command line
 
 ```bash
@@ -63,15 +75,16 @@ npx tambola ticket                         # one ticket as a table
 npx tambola ticket -c 5 -f json            # five tickets as JSON
 npx tambola ticket --columns 1-9           # 1-9, 10-19 ... 80-90 columns
 npx tambola ticket -c 50 -f csv -o my.csv  # save 50 tickets to a file
+npx tambola strip                          # 6 tickets that use 1-90 once
 npx tambola sequence                       # one draw sequence
 ```
 
-One command makes up to 100 tickets. Use the library if you need more.
+One command makes up to 100 tickets or 100 strips. Use the library if you need more.
 
 ## Good to know
 
-- Tickets are independent of each other. Six tickets are not a strip that covers
-  1 to 90 once, and two tickets could in theory be the same.
+- Tickets from `generateTicket()` are independent of each other. For 6 tickets
+  that share no numbers, use `generateStrip()`.
 - Numbers come from `Math.random()`. That is fine for parties and fundraisers,
   but not for regulated gambling.
 
