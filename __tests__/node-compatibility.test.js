@@ -75,7 +75,7 @@ describe('Node.js Compatibility Tests', () => {
       expect(packageJson.version).toBeDefined();
       expect(packageJson.main).toBe('index.js');
       expect(packageJson.bin).toBeDefined();
-      expect(packageJson.bin.tambola).toBe('./bin/tambola.js');
+      expect(packageJson.bin.tambola).toBe('bin/tambola.js');
       expect(packageJson.engines).toBeDefined();
       expect(packageJson.engines.node).toBe('>=16.0.0');
     });
