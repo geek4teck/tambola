@@ -8,7 +8,7 @@
  * 
  * @author Vishal Goyal
  * @version 4.2.0
- * @license ISC
+ * @license MIT
  */
 
 const fs = require('fs');
@@ -57,6 +57,8 @@ Commands:
 Options for ticket command:
   --count, -c <number>    Number of tickets to generate (1-100, default: 1)
   --format, -f <format>   Output format: table, json, csv (default: table)
+  --columns <layout>      Column ranges: 1-10 (1-10, 11-20 ... 81-90, default)
+                          or 1-9 (1-9, 10-19 ... 80-90)
   --pretty, -p           Pretty print JSON output
   --output, -o <file>    Save output to file
 
@@ -70,6 +72,7 @@ Examples:
   tambola ticket                    # Generate 1 ticket in table format
   tambola ticket -c 5              # Generate 5 tickets
   tambola ticket -f json -p        # Generate 1 ticket in pretty JSON
+  tambola ticket --columns 1-9     # Use 1-9, 10-19 ... 80-90 columns
   tambola sequence -c 3            # Generate 3 draw sequences
   tambola sequence -f csv -o draw.csv  # Save sequence to CSV file
 
@@ -82,7 +85,7 @@ For more information, visit: https://github.com/geek4teck/tambola
  * @param {string[]} args - Command line arguments
  * @param {string} command - The main command (ticket/sequence)
  * @returns {Object} Parsed options object
- * @throws {Error} If --output is followed by another option
+ * @throws {Error} If --output or --columns is not given a usable value
  * 
  * @example
  * const options = parseOptions(['-c', '5', '-f', 'json'], 'ticket');
@@ -118,6 +121,13 @@ const parseOptions = (args, command) => {
           options.format = nextArg.toLowerCase();
           i += 1; // Skip next argument
         }
+        break;
+      case '--columns':
+        if (!nextArg || nextArg.startsWith('-')) {
+          throw new Error('--columns needs a value: 1-10 or 1-9');
+        }
+        options.columns = nextArg;
+        i += 1; // Skip next argument
         break;
       case '--pretty':
       case '-p':
@@ -161,8 +171,14 @@ const validateOptions = (options, command) => {
     throw new Error('Count must be a whole number');
   }
 
+  const isSequence = command === 'sequence' || command === 'sequences';
+
+  if (isSequence && options.columns) {
+    throw new Error('--columns only applies to tickets');
+  }
+
   // Validate format based on command
-  const supportedFormats = command === 'sequence' || command === 'sequences'
+  const supportedFormats = isSequence
     ? CLI_CONFIG.SUPPORTED_SEQUENCE_FORMATS
     : CLI_CONFIG.SUPPORTED_TICKET_FORMATS;
 
@@ -267,7 +283,9 @@ const saveToFile = (content, filename) => {
  * const output = generateTickets({ count: 2, format: 'json', pretty: true });
  */
 const generateTickets = (options) => {
-  const tickets = Array.from({ length: options.count }, () => tambola.generateTicket());
+  const tickets = Array.from({ length: options.count }, () =>
+    tambola.generateTicket({ columns: options.columns })
+  );
 
   switch (options.format) {
     case 'table':

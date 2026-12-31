@@ -1,7 +1,7 @@
 {
   "name": "tambola",
   "version": "4.2.0",
-  "description": "Professional Tambola/Housie Game Standard Ticket Generator with CLI and comprehensive API",
+  "description": "Generate Tambola (Housie, 90-ball bingo) tickets and draw sequences in Node.js or from the command line",
   "main": "index.js",
   "bin": {
     "tambola": "bin/tambola.js"
@@ -46,7 +46,7 @@
     "email": "geek4teck@gmail.com",
     "url": "https://github.com/geek4teck"
   },
-  "license": "ISC",
+  "license": "MIT",
   "engines": {
     "node": ">=16.0.0",
     "npm": ">=8.0.0"

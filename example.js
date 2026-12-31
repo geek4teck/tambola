@@ -8,7 +8,7 @@
  * 
  * @author Vishal Goyal
  * @version 4.2.0
- * @license ISC
+ * @license MIT
  */
 
 const tambola = require('./index.js');

@@ -64,6 +64,7 @@ tambola ticket [options]
 **Options:**
 - `-c, --count <number>`: Number of tickets to generate (1-100, default: 1)
 - `-f, --format <format>`: Output format (table, json, csv, default: table)
+- `--columns <layout>`: Column ranges (1-10 or 1-9, default: 1-10)
 - `-p, --pretty`: Pretty print JSON output
 - `-o, --output <file>`: Save output to file
 
@@ -155,6 +156,17 @@ tambola ticket -f json
 
 # CSV format
 tambola ticket -f csv
+```
+
+### Columns Option (`--columns`)
+
+Chooses the column ranges of a ticket. It only applies to the `ticket` command.
+
+- `1-10`: 1-10, 11-20 ... 81-90 (default)
+- `1-9`: 1-9, 10-19 ... 80-90
+
+```bash
+tambola ticket --columns 1-9
 ```
 
 ### Pretty Option (`-p, --pretty`)

@@ -1,0 +1,44 @@
+# Changelog
+
+Notable changes to this project are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- `generateTicket({ columns: '1-9' })` and `tambola ticket --columns 1-9` make
+  tickets with the columns 1-9, 10-19 ... 80-90. The default is still 1-10,
+  11-20 ... 81-90.
+- Changelog and security policy.
+
+### Changed
+
+- The license is now MIT. Until now `package.json` said ISC while the `LICENSE`
+  file contained the GPL-3.0 text.
+- Shorter README without unsupported claims.
+
+### Removed
+
+- Citations of governing bodies in the game rules that could not be verified.
+
+## [4.2.0] - 2026-12-31
+
+### Fixed
+
+- The command line tool works on Linux when installed with Yarn 1. The
+  published files now use LF line endings.
+- A ticket column can hold 3 numbers. Before, it never held more than 2.
+- `--count` is read as a number, and fractions are rejected.
+- `--output` followed by another option is reported as an error.
+- Ticket table borders are as wide as the rows.
+- Documentation examples match what the package does.
+
+## Earlier versions
+
+Versions before 4.2.0 are listed on
+[npm](https://www.npmjs.com/package/tambola?activeTab=versions).
+
+[Unreleased]: https://github.com/geek4teck/tambola/compare/v4.2.0...master
+[4.2.0]: https://github.com/geek4teck/tambola/releases/tag/v4.2.0
