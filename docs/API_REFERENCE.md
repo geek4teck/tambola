@@ -11,6 +11,7 @@ The Tambola package provides a robust API for generating standard Tambola/Housie
 - [API Functions](#api-functions)
   - [generateTicket()](#generateticket)
   - [generateStrip()](#generatestrip)
+  - [checkTicket()](#checkticket)
   - [getDrawSequence()](#getdrawsequence)
 - [Data Structures](#data-structures)
 - [Error Handling](#error-handling)
@@ -137,6 +138,43 @@ console.log(strip.length); // 6
 console.log(strip.flat(2).filter(number => number !== 0).length); // 90
 ```
 
+### checkTicket()
+
+Finds which prizes a ticket has won, and on which call.
+
+**Signature:** `checkTicket(ticket: Array<Array<number>>, calledNumbers: Array<number>): object`
+
+**Parameters:**
+
+- `ticket`: a ticket from `generateTicket()` or `generateStrip()`
+- `calledNumbers`: the numbers called so far, in the order they were called
+
+**Returns:** An object with the call that completed each prize, counted from 1, or `null` if it is not won yet:
+
+| Property    | Prize                                                 |
+| ----------- | ----------------------------------------------------- |
+| `earlyFive` | Any 5 numbers of the ticket                           |
+| `topRow`    | All 5 numbers of the top row                          |
+| `middleRow` | All 5 numbers of the middle row                       |
+| `bottomRow` | All 5 numbers of the bottom row                       |
+| `corners`   | The first and last numbers of the top and bottom rows |
+| `fullHouse` | All 15 numbers                                        |
+
+**Throws:** `TypeError` if `ticket` is not a ticket or `calledNumbers` is not a list
+
+**Example:** find the ticket that wins the full house
+
+```javascript
+const strip = tambola.generateStrip();
+const called = tambola.getDrawSequence();
+
+const calls = strip.map(
+  ticket => tambola.checkTicket(ticket, called).fullHouse
+);
+const winner = calls.indexOf(Math.min(...calls));
+console.log(`Ticket ${winner + 1} wins on call ${calls[winner]}`);
+```
+
 ### getDrawSequence()
 
 Generates a random sequence of numbers from 1 to 90 for simulating game draws.
@@ -195,6 +233,7 @@ Draw sequences are 1D arrays containing all numbers 1-90 in random order:
 
 - `generateTicket()` and `generateStrip()` throw a `RangeError` if `options.columns` is not `'1-10'` or `'1-9'`
 - `getDrawSequence()` takes no input and does not throw
+- `checkTicket()` throws a `TypeError` if it does not get a ticket and a list
 
 ### Validation
 

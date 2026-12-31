@@ -320,6 +320,62 @@ const generateStrip = (options = {}) => {
 };
 
 /**
+ * Finds which prizes a ticket has won, and on which call
+ *
+ * Calls are counted from 1. To check a claim, pass the numbers called so far.
+ * To compare tickets, the lower number won first.
+ *
+ * @param {number[][]} ticket - 3x9 ticket array
+ * @param {number[]} calledNumbers - Numbers called so far, in order
+ * @returns {{earlyFive: number|null, topRow: number|null, middleRow: number|null, bottomRow: number|null, corners: number|null, fullHouse: number|null}}
+ *   The call that completed each prize, or null if it is not won yet
+ * @throws {TypeError} If ticket is not a ticket or calledNumbers is not a list
+ *
+ * @example
+ * const wins = checkTicket(ticket, [5, 41, 88]);
+ * if (wins.fullHouse) console.log(`Full house on call ${wins.fullHouse}`);
+ */
+const checkTicket = (ticket, calledNumbers) => {
+  const { ROWS, COLUMNS, NUMBERS_PER_ROW } = TICKET_CONFIG;
+  const rows = Array.isArray(ticket)
+    ? ticket.map(row => (Array.isArray(row) ? row.filter(Boolean) : []))
+    : [];
+
+  if (
+    rows.length !== ROWS ||
+    rows.some(row => row.length !== NUMBERS_PER_ROW) ||
+    ticket.some(row => row.length !== COLUMNS)
+  ) {
+    throw new TypeError(
+      'ticket must be 3 rows of 9 cells with 5 numbers in each row'
+    );
+  }
+  if (!Array.isArray(calledNumbers)) {
+    throw new TypeError('calledNumbers must be a list of numbers');
+  }
+
+  // The call on which the given numbers were all marked, or null
+  const completedOn = (numbers, needed = numbers.length) => {
+    const calls = numbers
+      .map(number => calledNumbers.indexOf(number) + 1)
+      .filter(call => call > 0)
+      .sort((a, b) => a - b);
+    return calls.length < needed ? null : calls[needed - 1];
+  };
+  const [top, middle, bottom] = rows;
+  const last = NUMBERS_PER_ROW - 1;
+
+  return {
+    earlyFive: completedOn(rows.flat(), NUMBERS_PER_ROW),
+    topRow: completedOn(top),
+    middleRow: completedOn(middle),
+    bottomRow: completedOn(bottom),
+    corners: completedOn([top[0], top[last], bottom[0], bottom[last]]),
+    fullHouse: completedOn(rows.flat()),
+  };
+};
+
+/**
  * Generates a random draw sequence for Tambola game
  *
  * Creates a shuffled array containing all numbers from 1 to 90,
@@ -344,5 +400,6 @@ const getDrawSequence = () =>
 module.exports = {
   generateTicket,
   generateStrip,
+  checkTicket,
   getDrawSequence,
 };

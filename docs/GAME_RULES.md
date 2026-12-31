@@ -98,7 +98,7 @@ Tickets are often sold in strips of 6. A strip uses every number from 1 to 90 ex
 
 #### Corner Numbers
 
-- **Definition**: The four corner numbers of the ticket
+- **Definition**: The first and last numbers of the top and bottom rows
 - **Pattern**: Mark all four corner numbers
 - **Prize**: Special corner prize (if offered)
 

@@ -12,6 +12,7 @@ Tambola is also called Housie, or 90-ball bingo.
 
 - Every ticket has 15 numbers, 5 in each row and 1 to 3 in each column
 - Strips of 6 tickets that use every number from 1 to 90 exactly once
+- Finds the winning call for early five, rows, corners and full house
 - Two column layouts: 1-10, 11-20 ... 81-90 or 1-9, 10-19 ... 80-90
 - Command line output as a table, JSON or CSV
 - TypeScript types included
@@ -68,6 +69,22 @@ const strip = tambola.generateStrip(); // an array of 6 tickets
 ```
 
 It takes the same `columns` option.
+
+### Check a ticket for wins
+
+```javascript
+const called = [2, 22, 90, 56, 71, 81]; // the numbers called so far
+
+const wins = tambola.checkTicket(ticket, called);
+// {
+//   earlyFive: 6, topRow: 6, middleRow: null,
+//   bottomRow: null, corners: null, fullHouse: null
+// }
+```
+
+Each value is the call that completed the prize, or `null` if it is not won yet.
+Here the top row was completed on call 6. To see who won first, compare the
+values of the tickets.
 
 ## Use it from the command line
 
