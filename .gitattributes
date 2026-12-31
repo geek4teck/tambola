@@ -1,0 +1,2 @@
+# Use LF on every platform. CRLF in bin/tambola.js breaks the CLI on Linux.
+* text=auto eol=lf

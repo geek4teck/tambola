@@ -82,6 +82,16 @@ describe('Node.js Compatibility Tests', () => {
   });
 
   describe('File System Compatibility', () => {
+    test('should have LF line endings in all published scripts', () => {
+      const scripts = ['bin/tambola.js', 'index.js', 'example.js'];
+
+      const withCarriageReturns = scripts.filter(file =>
+        fs.readFileSync(path.join(__dirname, '..', file), 'utf8').includes('\r')
+      );
+
+      expect(withCarriageReturns).toEqual([]);
+    });
+
     test('should have all required files', () => {
       const requiredFiles = [
         'index.js',
