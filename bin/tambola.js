@@ -82,6 +82,7 @@ For more information, visit: https://github.com/geek4teck/tambola
  * @param {string[]} args - Command line arguments
  * @param {string} command - The main command (ticket/sequence)
  * @returns {Object} Parsed options object
+ * @throws {Error} If --output is followed by another option
  * 
  * @example
  * const options = parseOptions(['-c', '5', '-f', 'json'], 'ticket');
@@ -125,6 +126,11 @@ const parseOptions = (args, command) => {
       case '--output':
       case '-o':
         if (nextArg) {
+          if (nextArg.startsWith('-')) {
+            throw new Error(
+              `--output needs a file name, but got the option ${nextArg}`
+            );
+          }
           options.output = nextArg;
           i += 1; // Skip next argument
         }
