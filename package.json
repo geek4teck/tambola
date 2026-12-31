@@ -17,6 +17,7 @@
     "lint:fix": "eslint . --ext .js --fix",
     "format": "prettier --write \"**/*.{js,json,md}\"",
     "format:check": "prettier --check \"**/*.{js,json,md}\"",
+    "site": "node site/build.js",
     "example": "node example.js",
     "cli": "node bin/tambola.js",
     "prepare": "husky install",

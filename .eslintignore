@@ -34,3 +34,6 @@ Thumbs.db
 # Temporary files
 tmp/
 temp/ 
+
+# Web page build
+_site/

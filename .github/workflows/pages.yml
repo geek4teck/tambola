@@ -1,0 +1,48 @@
+name: Web page
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'site/**'
+      - 'index.js'
+      - 'lib/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+concurrency: pages
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: github.repository == 'geek4teck/tambola'
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build the page
+        run: node site/build.js _site
+
+      - name: Upload the page
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
