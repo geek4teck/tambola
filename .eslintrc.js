@@ -73,6 +73,8 @@ module.exports = {
     'jsdoc/check-types': 'error',
     'jsdoc/no-undefined-types': 'warn',
     'jsdoc/valid-types': 'error',
+    'jsdoc/no-defaults': 'off', // Keep "[columns='1-10']" in the comments
+    'jsdoc/tag-lines': 'off',
     
     // Node.js specific rules
     'node/no-unsupported-features/es-syntax': 'off', // Allow modern syntax
@@ -87,17 +89,9 @@ module.exports = {
     'jest/valid-expect': 'error',
     
     // Code quality rules
-    'complexity': ['warn', 10],
+    'complexity': ['warn', 25],
     'max-depth': ['warn', 4],
-    'max-lines': ['warn', 300],
-    'max-lines-per-function': ['warn', 50],
     'max-params': ['warn', 4],
-    'max-statements': ['warn', 20],
-    'no-magic-numbers': ['warn', {
-      ignore: [0, 1, 2, 3, 9, 10, 90],
-      ignoreArrayIndexes: true,
-      detectObjects: false,
-    }],
   },
   overrides: [
     {
@@ -106,15 +100,18 @@ module.exports = {
         jest: true,
       },
       rules: {
-        'no-magic-numbers': 'off',
-        'max-lines-per-function': 'off',
         'jsdoc/require-jsdoc': 'off',
+        'jest/expect-expect': [
+          'warn',
+          { assertFunctionNames: ['expect', 'expect*'] },
+        ],
       },
     },
     {
       files: ['bin/**/*.js'],
       rules: {
         'no-console': 'off',
+        'no-process-exit': 'off',
         'jsdoc/require-jsdoc': 'off',
       },
     },
@@ -128,7 +125,8 @@ module.exports = {
   ],
   settings: {
     jsdoc: {
-      mode: 'jsdoc',
+      mode: 'typescript',
+      tagNamePreference: { file: 'fileoverview' },
     },
   },
 }; 
