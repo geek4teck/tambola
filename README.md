@@ -1,7 +1,7 @@
 # tambola
 
 [![npm version](https://img.shields.io/npm/v/tambola.svg)](https://www.npmjs.com/package/tambola)
-[![Build status](https://img.shields.io/github/actions/workflow/status/geek4teck/tambola/build.yml?branch=master)](https://github.com/geek4teck/tambola/actions/workflows/build.yml)
+[![Build status](https://img.shields.io/github/actions/workflow/status/geek4teck/tambola/ci.yml?branch=master)](https://github.com/geek4teck/tambola/actions/workflows/ci.yml)
 [![npm downloads](https://img.shields.io/npm/dm/tambola.svg)](https://www.npmjs.com/package/tambola)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/geek4teck/tambola/blob/master/LICENSE)
 
