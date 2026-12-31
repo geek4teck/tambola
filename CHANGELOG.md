@@ -6,6 +6,11 @@ Notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `generateStrip()` and `tambola strip` make strips of 6 tickets that use every
+  number from 1 to 90 exactly once, in both column layouts.
+
 ## [4.3.0] - 2026-12-31
 
 ### Added

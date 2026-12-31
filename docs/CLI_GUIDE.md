@@ -9,8 +9,9 @@ The Tambola package includes a powerful Command Line Interface (CLI) that allows
 - [Installation](#installation)
 - [Basic Usage](#basic-usage)
 - [Commands](#commands)
-  - [ticket](#ticket-command)
-  - [sequence](#sequence-command)
+  - [ticket](#ticket)
+  - [strip](#strip)
+  - [sequence](#sequence)
 - [Options](#options)
 - [Output Formats](#output-formats)
 - [Examples](#examples)
@@ -86,6 +87,31 @@ tambola ticket -f json -p
 tambola ticket -f json -o tickets.json
 ```
 
+### strip
+
+Generates strips. A strip is 6 tickets that use every number from 1 to 90 exactly once.
+
+**Syntax:**
+```bash
+tambola strip [options]
+```
+
+**Options:** the same as for `ticket`. `--count` is the number of strips (1-100, default: 1).
+
+**Examples:**
+```bash
+# Generate one strip (6 tickets)
+tambola strip
+
+# Generate 10 strips (60 tickets) as CSV
+tambola strip -c 10 -f csv -o strips.csv
+
+# Use the columns 1-9, 10-19 ... 80-90
+tambola strip --columns 1-9
+```
+
+As JSON, one strip is an array of 6 tickets, and several strips are an array of strips.
+
 ### sequence
 
 Generates draw sequences in various formats.
@@ -160,7 +186,7 @@ tambola ticket -f csv
 
 ### Columns Option (`--columns`)
 
-Chooses the column ranges of a ticket. It only applies to the `ticket` command.
+Chooses the column ranges of a ticket. It applies to the `ticket` and `strip` commands.
 
 - `1-10`: 1-10, 11-20 ... 81-90 (default)
 - `1-9`: 1-9, 10-19 ... 80-90

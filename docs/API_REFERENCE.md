@@ -10,6 +10,7 @@ The Tambola package provides a robust API for generating standard Tambola/Housie
 - [Basic Usage](#basic-usage)
 - [API Functions](#api-functions)
   - [generateTicket()](#generateticket)
+  - [generateStrip()](#generatestrip)
   - [getDrawSequence()](#getdrawsequence)
 - [Data Structures](#data-structures)
 - [Error Handling](#error-handling)
@@ -92,6 +93,31 @@ console.log(ticket);
 const ticket = tambola.generateTicket({ columns: '1-9' });
 ```
 
+### generateStrip()
+
+Generates a strip: 6 tickets that use every number from 1 to 90 exactly once.
+
+**Signature:** `generateStrip(options?: { columns?: '1-10' | '1-9' }): Array<Array<Array<number>>>`
+
+**Parameters:**
+- `options.columns` (optional): the column layout, `'1-10'` (default) or `'1-9'`
+
+**Returns:** An array of 6 tickets, each a 3×9 array like the one from `generateTicket()`
+
+**Throws:** `RangeError` if `options.columns` is any other value
+
+**Description:**
+- Every number called in a game is on exactly one ticket of the strip
+- Every ticket follows the same rules as a single ticket
+- No position in the strip is favoured: each number is equally likely to be on any of the 6 tickets
+
+**Example:**
+```javascript
+const strip = tambola.generateStrip();
+console.log(strip.length); // 6
+console.log(strip.flat(2).filter(number => number !== 0).length); // 90
+```
+
 ### getDrawSequence()
 
 Generates a random sequence of numbers from 1 to 90 for simulating game draws.
@@ -144,7 +170,7 @@ Draw sequences are 1D arrays containing all numbers 1-90 in random order:
 ## Error Handling
 
 ### Exceptions
-- `generateTicket()` throws a `RangeError` if `options.columns` is not `'1-10'` or `'1-9'`
+- `generateTicket()` and `generateStrip()` throw a `RangeError` if `options.columns` is not `'1-10'` or `'1-9'`
 - `getDrawSequence()` takes no input and does not throw
 
 ### Validation

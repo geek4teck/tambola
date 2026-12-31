@@ -19,6 +19,7 @@ const TICKET_CONFIG = {
   MAX_NUMBER: 90,
   NUMBERS_PER_COLUMN_MIN: 1,
   NUMBERS_PER_COLUMN_MAX: 3,
+  TICKETS_PER_STRIP: 6,
 };
 
 // Column layouts, named after the range of the first column
@@ -103,6 +104,23 @@ const generateUniqueRandomNumbers = (min, max, count, sort = true) => {
   
   const result = Array.from(numbers);
   return sort ? result.sort((a, b) => a - b) : result;
+};
+
+/**
+ * Returns a shuffled copy of an array (Fisher-Yates)
+ * 
+ * @param {Array} items - Items to shuffle
+ * @returns {Array} New array with the same items in random order
+ */
+const shuffle = (items) => {
+  const result = [...items];
+
+  for (let i = result.length - 1; i > 0; i -= 1) {
+    const j = randomInteger(0, i);
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+
+  return result;
 };
 
 /**
@@ -212,6 +230,97 @@ const generateTicket = (options = {}) => {
 };
 
 /**
+ * Decides how many numbers each ticket of a strip has in each column
+ * 
+ * Every ticket starts with 1 number per column. The numbers left over are
+ * shuffled and dealt out evenly, and dealt again if a column gets more than 3.
+ * 
+ * @param {number[]} columnSizes - How many numbers each column has in total
+ * @returns {number[][]} Numbers per column (1-3) for each of the 6 tickets
+ */
+const dealColumnCounts = (columnSizes) => {
+  const {
+    TICKETS_PER_STRIP,
+    COLUMNS,
+    NUMBERS_PER_COLUMN_MIN,
+    NUMBERS_PER_COLUMN_MAX,
+  } = TICKET_CONFIG;
+  // One entry per left-over number, holding the index of its column
+  const leftOver = columnSizes.flatMap((size, columnIndex) =>
+    Array(size - TICKETS_PER_STRIP * NUMBERS_PER_COLUMN_MIN).fill(columnIndex)
+  );
+  let counts;
+
+  do {
+    counts = Array.from({ length: TICKETS_PER_STRIP }, () =>
+      Array(COLUMNS).fill(NUMBERS_PER_COLUMN_MIN)
+    );
+    shuffle(leftOver).forEach((columnIndex, i) => {
+      counts[i % TICKETS_PER_STRIP][columnIndex] += 1;
+    });
+  } while (counts.flat().some(count => count > NUMBERS_PER_COLUMN_MAX));
+
+  return counts;
+};
+
+/**
+ * Places the numbers of each column in random rows, with 5 numbers per row
+ * 
+ * @param {number[][]} columnNumbers - Numbers of each column, ascending
+ * @returns {number[][]} Valid 3x9 Tambola ticket
+ */
+const arrangeTicket = (columnNumbers) => {
+  let ticket;
+
+  do {
+    ticket = createEmptyTicket();
+    columnNumbers.forEach((numbers, columnIndex) => {
+      const rows = generateUniqueRandomNumbers(
+        0,
+        TICKET_CONFIG.ROWS - 1,
+        numbers.length
+      );
+      rows.forEach((rowIndex, i) => {
+        ticket[rowIndex][columnIndex] = numbers[i];
+      });
+    });
+  } while (validateTicket(ticket));
+
+  return ticket;
+};
+
+/**
+ * Generates a strip: 6 tickets that use every number from 1 to 90 exactly once
+ * 
+ * Each number called in a game is therefore on exactly one ticket of the strip.
+ * 
+ * @param {Object} [options] - Strip options
+ * @param {string} [options.columns='1-10'] - Column layout: '1-10' (1-10, 11-20
+ *   ... 81-90) or '1-9' (1-9, 10-19 ... 80-90)
+ * @returns {number[][][]} Array of 6 valid 3x9 Tambola tickets
+ * @throws {RangeError} If options.columns is not a known layout
+ * 
+ * @example
+ * const strip = generateStrip();
+ * console.log(strip.length); // 6
+ */
+const generateStrip = (options = {}) => {
+  const columnRanges = getColumnRanges(options ? options.columns : undefined);
+  const decks = columnRanges.map(({ min, max }) =>
+    shuffle(Array.from({ length: max - min + 1 }, (_, i) => min + i))
+  );
+  const counts = dealColumnCounts(decks.map(deck => deck.length));
+
+  return counts.map(ticketCounts =>
+    arrangeTicket(
+      ticketCounts.map((count, columnIndex) =>
+        decks[columnIndex].splice(0, count).sort((a, b) => a - b)
+      )
+    )
+  );
+};
+
+/**
  * Generates a random draw sequence for Tambola game
  * 
  * Creates a shuffled array containing all numbers from 1 to 90,
@@ -236,6 +345,7 @@ const getDrawSequence = () => {
 // Export public API
 module.exports = {
   generateTicket,
+  generateStrip,
   getDrawSequence,
 };
 

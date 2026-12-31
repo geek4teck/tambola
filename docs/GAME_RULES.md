@@ -41,6 +41,10 @@ Two column layouts are in use. This package makes both, with 1-10 as the default
 4. **Uniqueness**: No number can appear more than once in the same column
 5. **Ascending Order**: Numbers in each column must be in ascending order
 
+### Strips
+
+Tickets are often sold in strips of 6. A strip uses every number from 1 to 90 exactly once, so each number called is on exactly one of its tickets.
+
 ### Game Play Rules
 
 #### Equipment Required
