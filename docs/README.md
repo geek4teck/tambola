@@ -16,7 +16,6 @@ Welcome to the comprehensive documentation for the Tambola package! This documen
 
 ### 🛠️ Development
 
-- **[Testing Guide](TESTING_GUIDE.md)** - Comprehensive testing documentation
 - **[Contributing Guidelines](CONTRIBUTING.md)** - How to contribute to the project
 
 ## 📖 Quick Navigation
@@ -31,14 +30,12 @@ Welcome to the comprehensive documentation for the Tambola package! This documen
 ### For Developers
 
 1. **Setting up development?** See [Contributing Guidelines](CONTRIBUTING.md)
-2. **Writing tests?** Check the [Testing Guide](TESTING_GUIDE.md)
-3. **Understanding the API?** Review the [API Reference](API_REFERENCE.md)
+2. **Understanding the API?** Review the [API Reference](API_REFERENCE.md)
 
 ### For Contributors
 
 1. **Want to contribute?** Start with [Contributing Guidelines](CONTRIBUTING.md)
-2. **Testing your changes?** Follow the [Testing Guide](TESTING_GUIDE.md)
-3. **Understanding the codebase?** Review the [API Reference](API_REFERENCE.md)
+2. **Understanding the codebase?** Review the [API Reference](API_REFERENCE.md)
 
 ## 🎯 Package Overview
 
@@ -76,7 +73,6 @@ docs/
 ├── API_REFERENCE.md       # Complete API documentation
 ├── CLI_GUIDE.md          # Command-line interface guide
 ├── GAME_RULES.md         # Game rules
-├── TESTING_GUIDE.md      # Testing documentation
 └── CONTRIBUTING.md       # Contributing guidelines
 ```
 

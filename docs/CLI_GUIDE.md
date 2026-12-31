@@ -507,5 +507,4 @@ alias event-tickets='tambola ticket -c 100 -f json -p'
 
 - [API Reference](API_REFERENCE.md)
 - [Game Rules](GAME_RULES.md)
-- [Testing Guide](TESTING_GUIDE.md)
 - [Contributing Guidelines](CONTRIBUTING.md)
