@@ -24,7 +24,7 @@ const CLI_CONFIG = {
   SUPPORTED_SEQUENCE_FORMATS: ['array', 'json', 'csv'],
   DEFAULT_TICKET_FORMAT: 'table',
   DEFAULT_SEQUENCE_FORMAT: 'array',
-  TABLE_WIDTH: 35,
+  TABLE_WIDTH: 44,
   EXIT_CODES: {
     SUCCESS: 0,
     ERROR: 1,

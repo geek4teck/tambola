@@ -238,6 +238,20 @@ describe('CLI Module Coverage Tests', () => {
       expect(result).toContain('  ');
     });
 
+    test('should make borders as wide as the rows', () => {
+      const ticket = [
+        [1, 0, 21, 0, 0, 51, 0, 71, 81],
+        [0, 13, 0, 34, 45, 0, 65, 0, 88],
+        [7, 19, 0, 39, 0, 59, 67, 0, 0],
+      ];
+
+      const widths = formatTicketAsTable(ticket)
+        .split('\n')
+        .map(line => line.length);
+
+      expect(new Set(widths).size).toBe(1);
+    });
+
     test('should format ticket with single digit numbers', () => {
       const ticket = [
         [1, 0, 2, 0, 0, 5, 0, 7, 8],
