@@ -33,5 +33,24 @@ export function generateTicket(options?: TicketOptions): Ticket;
 /** Makes 6 tickets that use every number from 1 to 90 exactly once. */
 export function generateStrip(options?: TicketOptions): Strip;
 
+/** The call that completed each prize, counted from 1, or null if not won yet. */
+export interface TicketWins {
+  /** Any 5 numbers of the ticket. */
+  earlyFive: number | null;
+  topRow: number | null;
+  middleRow: number | null;
+  bottomRow: number | null;
+  /** The first and last numbers of the top and bottom rows. */
+  corners: number | null;
+  /** All 15 numbers. */
+  fullHouse: number | null;
+}
+
+/** Finds which prizes a ticket has won, and on which call. */
+export function checkTicket(
+  ticket: Ticket,
+  calledNumbers: number[]
+): TicketWins;
+
 /** Returns the numbers from 1 to 90 in random order. */
 export function getDrawSequence(): number[];
