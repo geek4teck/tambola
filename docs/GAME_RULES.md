@@ -11,6 +11,7 @@ There is no single official rule book. These are the common rules, and organiser
 ### Ticket Structure
 
 Each Tambola ticket consists of:
+
 - **3 rows** and **9 columns** (3×9 grid)
 - **15 numbers** randomly placed across the grid
 - **5 numbers per row** (exactly)
@@ -48,6 +49,7 @@ Tickets are often sold in strips of 6. A strip uses every number from 1 to 90 ex
 ### Game Play Rules
 
 #### Equipment Required
+
 - Tambola tickets (one per player)
 - Number calling system (1-90)
 - Markers or pens to mark called numbers
@@ -63,26 +65,31 @@ Tickets are often sold in strips of 6. A strip uses every number from 1 to 90 ex
 ### Winning Patterns
 
 #### 1. Early Five (First Five)
+
 - **Objective**: Mark any 5 numbers on the ticket
 - **Prize**: Usually the first prize of the game
 - **Verification**: Must be the first player to achieve this
 
 #### 2. Top Row (First Row)
+
 - **Objective**: Mark all 5 numbers in the top row
 - **Prize**: Second prize of the game
 - **Verification**: Must be the first player to achieve this
 
 #### 3. Middle Row (Second Row)
+
 - **Objective**: Mark all 5 numbers in the middle row
 - **Prize**: Third prize of the game
 - **Verification**: Must be the first player to achieve this
 
 #### 4. Bottom Row (Third Row)
+
 - **Objective**: Mark all 5 numbers in the bottom row
 - **Prize**: Fourth prize of the game
 - **Verification**: Must be the first player to achieve this
 
 #### 5. Full House
+
 - **Objective**: Mark all 15 numbers on the ticket
 - **Prize**: Grand prize of the game
 - **Verification**: Must be the first player to achieve this
@@ -90,11 +97,13 @@ Tickets are often sold in strips of 6. A strip uses every number from 1 to 90 ex
 ### Additional Rules
 
 #### Corner Numbers
+
 - **Definition**: The four corner numbers of the ticket
 - **Pattern**: Mark all four corner numbers
 - **Prize**: Special corner prize (if offered)
 
 #### Star Pattern
+
 - **Definition**: Mark numbers forming a star pattern
 - **Pattern**: Specific arrangement of numbers
 - **Prize**: Special star prize (if offered)
@@ -109,12 +118,14 @@ Tickets are often sold in strips of 6. A strip uses every number from 1 to 90 ex
 ### Technical Rules
 
 #### Number Calling
+
 - Numbers must be called clearly and audibly
 - Each number should be called only once
 - Numbers should be called in random order
 - All 90 numbers must be called eventually
 
 #### Ticket Validation
+
 - Tickets must be original and not tampered with
 - All numbers must be clearly visible
 - No duplicate numbers within the same column
@@ -131,16 +142,19 @@ Tickets are often sold in strips of 6. A strip uses every number from 1 to 90 ex
 ### Variations
 
 #### Speed Tambola
+
 - Faster-paced version
 - Numbers called more rapidly
 - Shorter time limits for claiming prizes
 
 #### Family Tambola
+
 - Multiple tickets per family
 - Family-based prizes
 - Child-friendly version
 
 #### Corporate Tambola
+
 - Office/company events
 - Team-based prizes
 - Professional conduct rules
@@ -155,12 +169,14 @@ Tickets are often sold in strips of 6. A strip uses every number from 1 to 90 ex
 ## Tournament Rules
 
 ### Professional Tambola
+
 - **Duration**: 2-3 hours per session
 - **Tickets**: Multiple tickets per player allowed
 - **Prizes**: Cash prizes and trophies
 - **Verification**: Strict verification procedures
 
 ### Amateur Tambola
+
 - **Duration**: 1-2 hours per session
 - **Tickets**: Usually one ticket per player
 - **Prizes**: Small cash prizes or gifts
@@ -182,4 +198,4 @@ Tickets are often sold in strips of 6. A strip uses every number from 1 to 90 ex
 
 ---
 
-*Check your local regulations and the organiser's own rules before an event.*
+_Check your local regulations and the organiser's own rules before an event._

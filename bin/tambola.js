@@ -2,17 +2,16 @@
 
 /**
  * @fileoverview Tambola CLI - Command Line Interface
- * 
+ *
  * Professional command-line interface for generating Tambola tickets
  * and draw sequences with multiple output formats.
- * 
+ *
  * @author Vishal Goyal
  * @version 4.4.0
  * @license MIT
  */
 
 const fs = require('fs');
-const path = require('path');
 const tambola = require('../index.js');
 
 // Configuration constants
@@ -83,20 +82,21 @@ For more information, visit: https://github.com/geek4teck/tambola
 
 /**
  * Parses command line arguments into structured options
- * 
+ *
  * @param {string[]} args - Command line arguments
  * @param {string} command - The main command (ticket/sequence)
- * @returns {Object} Parsed options object
+ * @returns {object} Parsed options object
  * @throws {Error} If --output or --columns is not given a usable value
- * 
+ *
  * @example
  * const options = parseOptions(['-c', '5', '-f', 'json'], 'ticket');
  * // Returns: { count: 5, format: 'json', pretty: false, output: null }
  */
 const parseOptions = (args, command) => {
-  const defaultFormat = command === 'sequence' || command === 'sequences' 
-    ? CLI_CONFIG.DEFAULT_SEQUENCE_FORMAT 
-    : CLI_CONFIG.DEFAULT_TICKET_FORMAT;
+  const defaultFormat =
+    command === 'sequence' || command === 'sequences'
+      ? CLI_CONFIG.DEFAULT_SEQUENCE_FORMAT
+      : CLI_CONFIG.DEFAULT_TICKET_FORMAT;
 
   const options = {
     count: CLI_CONFIG.DEFAULT_COUNT,
@@ -158,15 +158,20 @@ const parseOptions = (args, command) => {
 
 /**
  * Validates CLI options and throws error if invalid
- * 
- * @param {Object} options - Parsed options
+ *
+ * @param {object} options - Parsed options
  * @param {string} command - The main command
  * @throws {Error} If options are invalid
  */
 const validateOptions = (options, command) => {
   // Validate count
-  if (options.count < CLI_CONFIG.MIN_COUNT || options.count > CLI_CONFIG.MAX_COUNT) {
-    throw new Error(`Count must be between ${CLI_CONFIG.MIN_COUNT} and ${CLI_CONFIG.MAX_COUNT}`);
+  if (
+    options.count < CLI_CONFIG.MIN_COUNT ||
+    options.count > CLI_CONFIG.MAX_COUNT
+  ) {
+    throw new Error(
+      `Count must be between ${CLI_CONFIG.MIN_COUNT} and ${CLI_CONFIG.MAX_COUNT}`
+    );
   }
 
   if (!Number.isInteger(options.count)) {
@@ -185,83 +190,82 @@ const validateOptions = (options, command) => {
     : CLI_CONFIG.SUPPORTED_TICKET_FORMATS;
 
   if (!supportedFormats.includes(options.format)) {
-    throw new Error(`Unsupported format: ${options.format}. Supported formats: ${supportedFormats.join(', ')}`);
+    throw new Error(
+      `Unsupported format: ${options.format}. Supported formats: ${supportedFormats.join(', ')}`
+    );
   }
 };
 
 /**
  * Formats a ticket as an ASCII table
- * 
+ *
  * @param {number[][]} ticket - 3x9 ticket array
  * @returns {string} Formatted table string
- * 
+ *
  * @example
  * const table = formatTicketAsTable(ticket);
  * console.log(table);
  */
-const formatTicketAsTable = (ticket) => {
+const formatTicketAsTable = ticket => {
   const lines = [];
   const horizontalLine = '─'.repeat(CLI_CONFIG.TABLE_WIDTH);
-  
+
   // Top border
   lines.push(`┌${horizontalLine}┐`);
-  
+
   // Ticket rows
   ticket.forEach((row, index) => {
-    const formattedRow = row.map(cell => {
-      if (cell === 0) return '  ';
-      return cell.toString().padStart(2, ' ');
-    }).join(' │ ');
-    
+    const formattedRow = row
+      .map(cell => {
+        if (cell === 0) return '  ';
+        return cell.toString().padStart(2, ' ');
+      })
+      .join(' │ ');
+
     lines.push(`│ ${formattedRow} │`);
-    
+
     // Add separator between rows (except after last row)
     if (index < ticket.length - 1) {
       lines.push(`├${horizontalLine}┤`);
     }
   });
-  
+
   // Bottom border
   lines.push(`└${horizontalLine}┘`);
-  
+
   return lines.join('\n');
 };
 
 /**
  * Formats a ticket as CSV
- * 
+ *
  * @param {number[][]} ticket - 3x9 ticket array
  * @returns {string} CSV formatted string
  */
-const formatTicketAsCSV = (ticket) => {
-  return ticket.map(row => 
-    row.map(cell => (cell === 0 ? '' : cell)).join(',')
-  ).join('\n');
-};
+const formatTicketAsCSV = ticket =>
+  ticket
+    .map(row => row.map(cell => (cell === 0 ? '' : cell)).join(','))
+    .join('\n');
 
 /**
  * Formats a sequence as array string
- * 
+ *
  * @param {number[]} sequence - Array of numbers
  * @returns {string} Array string representation
  */
-const formatSequenceAsArray = (sequence) => {
-  return `[${sequence.join(', ')}]`;
-};
+const formatSequenceAsArray = sequence => `[${sequence.join(', ')}]`;
 
 /**
  * Formats a sequence as CSV
- * 
+ *
  * @param {number[]} sequence - Array of numbers
  * @returns {string} CSV formatted string
  */
-const formatSequenceAsCSV = (sequence) => {
-  return sequence.join(',');
-};
+const formatSequenceAsCSV = sequence => sequence.join(',');
 
 /**
  * Saves content to a file
- * 
+ *
  * @param {string} content - Content to save
  * @param {string} filename - Target filename
  * @throws {Error} If file write fails
@@ -277,14 +281,14 @@ const saveToFile = (content, filename) => {
 
 /**
  * Generates and formats tickets based on options
- * 
- * @param {Object} options - CLI options
+ *
+ * @param {object} options - CLI options
  * @returns {string} Formatted output string
- * 
+ *
  * @example
  * const output = generateTickets({ count: 2, format: 'json', pretty: true });
  */
-const generateTickets = (options) => {
+const generateTickets = options => {
   const tickets = Array.from({ length: options.count }, () =>
     tambola.generateTicket({ columns: options.columns })
   );
@@ -294,14 +298,17 @@ const generateTickets = (options) => {
       if (options.count === 1) {
         return formatTicketAsTable(tickets[0]);
       }
-      return tickets.map((ticket, index) => 
-        `\n📋 Ticket ${index + 1}:\n${formatTicketAsTable(ticket)}`
-      ).join('\n');
+      return tickets
+        .map(
+          (ticket, index) =>
+            `\n📋 Ticket ${index + 1}:\n${formatTicketAsTable(ticket)}`
+        )
+        .join('\n');
 
     case 'json': {
       const jsonData = options.count === 1 ? tickets[0] : tickets;
-      return options.pretty 
-        ? JSON.stringify(jsonData, null, 2) 
+      return options.pretty
+        ? JSON.stringify(jsonData, null, 2)
         : JSON.stringify(jsonData);
     }
 
@@ -309,9 +316,11 @@ const generateTickets = (options) => {
       if (options.count === 1) {
         return formatTicketAsCSV(tickets[0]);
       }
-      return tickets.map((ticket, index) => 
-        `Ticket ${index + 1}\n${formatTicketAsCSV(ticket)}`
-      ).join('\n\n');
+      return tickets
+        .map(
+          (ticket, index) => `Ticket ${index + 1}\n${formatTicketAsCSV(ticket)}`
+        )
+        .join('\n\n');
 
     default:
       throw new Error(`Unsupported format: ${options.format}`);
@@ -320,14 +329,14 @@ const generateTickets = (options) => {
 
 /**
  * Generates and formats strips of 6 tickets based on options
- * 
- * @param {Object} options - CLI options
+ *
+ * @param {object} options - CLI options
  * @returns {string} Formatted output string
- * 
+ *
  * @example
  * const output = generateStrips({ count: 1, format: 'table' });
  */
-const generateStrips = (options) => {
+const generateStrips = options => {
   const strips = Array.from({ length: options.count }, () =>
     tambola.generateStrip({ columns: options.columns })
   );
@@ -352,7 +361,10 @@ const generateStrips = (options) => {
   switch (options.format) {
     case 'table':
       return tickets
-        .map(({ ticket, label }) => `\n📋 ${label}:\n${formatTicketAsTable(ticket)}`)
+        .map(
+          ({ ticket, label }) =>
+            `\n📋 ${label}:\n${formatTicketAsTable(ticket)}`
+        )
         .join('\n');
 
     case 'csv':
@@ -367,29 +379,33 @@ const generateStrips = (options) => {
 
 /**
  * Generates and formats sequences based on options
- * 
- * @param {Object} options - CLI options
+ *
+ * @param {object} options - CLI options
  * @returns {string} Formatted output string
- * 
+ *
  * @example
  * const output = generateSequences({ count: 2, format: 'json', pretty: true });
  */
-const generateSequences = (options) => {
-  const sequences = Array.from({ length: options.count }, () => tambola.getDrawSequence());
+const generateSequences = options => {
+  const sequences = Array.from({ length: options.count }, () =>
+    tambola.getDrawSequence()
+  );
 
   switch (options.format) {
     case 'array':
       if (options.count === 1) {
         return formatSequenceAsArray(sequences[0]);
       }
-      return sequences.map((seq, index) => 
-        `Sequence ${index + 1}: ${formatSequenceAsArray(seq)}`
-      ).join('\n');
+      return sequences
+        .map(
+          (seq, index) => `Sequence ${index + 1}: ${formatSequenceAsArray(seq)}`
+        )
+        .join('\n');
 
     case 'json': {
       const jsonData = options.count === 1 ? sequences[0] : sequences;
-      return options.pretty 
-        ? JSON.stringify(jsonData, null, 2) 
+      return options.pretty
+        ? JSON.stringify(jsonData, null, 2)
         : JSON.stringify(jsonData);
     }
 
@@ -397,9 +413,11 @@ const generateSequences = (options) => {
       if (options.count === 1) {
         return formatSequenceAsCSV(sequences[0]);
       }
-      return sequences.map((seq, index) => 
-        `Sequence ${index + 1},${formatSequenceAsCSV(seq)}`
-      ).join('\n');
+      return sequences
+        .map(
+          (seq, index) => `Sequence ${index + 1},${formatSequenceAsCSV(seq)}`
+        )
+        .join('\n');
 
     default:
       throw new Error(`Unsupported format: ${options.format}`);
@@ -408,13 +426,18 @@ const generateSequences = (options) => {
 
 /**
  * Main CLI function
- * 
+ *
  * Handles command parsing, validation, and execution
  */
 const main = () => {
   try {
     // Show help
-    if (!COMMAND || COMMAND === 'help' || COMMAND === '--help' || COMMAND === '-h') {
+    if (
+      !COMMAND ||
+      COMMAND === 'help' ||
+      COMMAND === '--help' ||
+      COMMAND === '-h'
+    ) {
       console.log(HELP_TEXT);
       process.exit(CLI_CONFIG.EXIT_CODES.SUCCESS);
     }
@@ -436,17 +459,17 @@ const main = () => {
       case 'tickets':
         output = generateTickets(options);
         break;
-        
+
       case 'strip':
       case 'strips':
         output = generateStrips(options);
         break;
-        
+
       case 'sequence':
       case 'sequences':
         output = generateSequences(options);
         break;
-        
+
       default:
         throw new Error(`Unknown command: ${COMMAND}`);
     }
@@ -481,4 +504,4 @@ module.exports = {
   generateTickets,
   generateStrips,
   generateSequences,
-}; 
+};

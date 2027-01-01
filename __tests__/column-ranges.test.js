@@ -75,7 +75,9 @@ describe('Column ranges', () => {
   });
 
   test('still works as a map callback', () => {
-    [0, null, undefined, 'x', {}].map(generateTicket).forEach(expectValidShape);
+    const tickets = [0, null, undefined, 'x', {}].map(generateTicket);
+    expect(tickets).toHaveLength(5);
+    tickets.forEach(expectValidShape);
   });
 
   test.each(['1-8', '', null, 9, 'toString'])(

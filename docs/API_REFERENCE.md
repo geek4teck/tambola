@@ -26,6 +26,7 @@ npm install tambola
 ## Basic Usage
 
 ### CommonJS
+
 ```javascript
 const tambola = require('tambola');
 
@@ -34,6 +35,7 @@ const sequence = tambola.getDrawSequence();
 ```
 
 ### ES Modules
+
 ```javascript
 import tambola from 'tambola';
 
@@ -50,6 +52,7 @@ Generates a valid Tambola ticket.
 **Signature:** `generateTicket(options?: { columns?: '1-10' | '1-9' }): Array<Array<number>>`
 
 **Parameters:**
+
 - `options.columns` (optional): the column layout, `'1-10'` (default) or `'1-9'`
 
 **Throws:** `RangeError` if `options.columns` is any other value
@@ -57,11 +60,13 @@ Generates a valid Tambola ticket.
 **Returns:** A 3×9 array representing a Tambola ticket
 
 **Description:**
+
 - Creates a ticket with exactly 15 numbers (5 per row)
 - Ensures each column contains 1-3 numbers in the correct range
 - Maintains ascending order within each column
 
 **Example:**
+
 ```javascript
 const ticket = tambola.generateTicket();
 console.log(ticket);
@@ -74,6 +79,7 @@ console.log(ticket);
 ```
 
 **Ticket Structure:**
+
 - **Rows:** 3 rows, each containing exactly 5 numbers and 4 blanks (0)
 - **Columns:** 9 columns. Their ranges depend on `options.columns`:
 
@@ -100,6 +106,7 @@ Generates a strip: 6 tickets that use every number from 1 to 90 exactly once.
 **Signature:** `generateStrip(options?: { columns?: '1-10' | '1-9' }): Array<Array<Array<number>>>`
 
 **Parameters:**
+
 - `options.columns` (optional): the column layout, `'1-10'` (default) or `'1-9'`
 
 **Returns:** An array of 6 tickets, each a 3×9 array like the one from `generateTicket()`
@@ -107,11 +114,13 @@ Generates a strip: 6 tickets that use every number from 1 to 90 exactly once.
 **Throws:** `RangeError` if `options.columns` is any other value
 
 **Description:**
+
 - Every number called in a game is on exactly one ticket of the strip
 - Every ticket follows the same rules as a single ticket
 - No position in the strip is favoured: each number is equally likely to be on any of the 6 tickets
 
 **Example:**
+
 ```javascript
 const strip = tambola.generateStrip();
 console.log(strip.length); // 6
@@ -127,11 +136,13 @@ Generates a random sequence of numbers from 1 to 90 for simulating game draws.
 **Returns:** An array of 90 unique numbers in random order
 
 **Description:**
+
 - Creates a shuffled sequence of all numbers 1-90
 - No duplicates or missing numbers
 - Useful for simulating the number calling process in Tambola games
 
 **Example:**
+
 ```javascript
 const sequence = tambola.getDrawSequence();
 console.log(sequence);
@@ -144,6 +155,7 @@ console.log(sequence.length); // 90
 ### Ticket Format
 
 Tickets are represented as 2D arrays where:
+
 - `0` represents empty cells
 - Numbers 1-90 represent filled cells
 - Each row has exactly 5 numbers and 4 zeros
@@ -152,10 +164,10 @@ Tickets are represented as 2D arrays where:
 ```javascript
 // Example ticket structure
 [
-  [ 2, 0, 22, 0, 0, 56, 0, 71, 81 ], // Row 1: 5 numbers
-  [ 0, 13, 0, 34, 45, 0, 65, 0, 88 ], // Row 2: 5 numbers
-  [ 7, 19, 0, 39, 0, 59, 67, 0, 0 ]   // Row 3: 5 numbers
-]
+  [2, 0, 22, 0, 0, 56, 0, 71, 81], // Row 1: 5 numbers
+  [0, 13, 0, 34, 45, 0, 65, 0, 88], // Row 2: 5 numbers
+  [7, 19, 0, 39, 0, 59, 67, 0, 0], // Row 3: 5 numbers
+];
 ```
 
 ### Draw Sequence Format
@@ -170,10 +182,12 @@ Draw sequences are 1D arrays containing all numbers 1-90 in random order:
 ## Error Handling
 
 ### Exceptions
+
 - `generateTicket()` and `generateStrip()` throw a `RangeError` if `options.columns` is not `'1-10'` or `'1-9'`
 - `getDrawSequence()` takes no input and does not throw
 
 ### Validation
+
 - All generated tickets have 5 numbers per row and 1-3 per column
 - All sequences contain exactly 90 unique numbers
 - Numbers are always within valid ranges
@@ -181,16 +195,19 @@ Draw sequences are 1D arrays containing all numbers 1-90 in random order:
 ## Performance Considerations
 
 ### Ticket Generation
+
 - **Time Complexity:** O(1) average case
 - **Space Complexity:** O(1) - fixed 3×9 array
 - **Performance:** ~1000 tickets/second on modern hardware
 
 ### Draw Sequence Generation
+
 - **Time Complexity:** O(n) where n=90
 - **Space Complexity:** O(n) where n=90
 - **Performance:** ~10,000 sequences/second on modern hardware
 
 ### Memory Usage
+
 - **Ticket:** ~216 bytes per ticket
 - **Sequence:** ~720 bytes per sequence
 - **No memory leaks** during extended use
@@ -198,6 +215,7 @@ Draw sequences are 1D arrays containing all numbers 1-90 in random order:
 ## Examples
 
 ### Basic Ticket Generation
+
 ```javascript
 const tambola = require('tambola');
 
@@ -213,6 +231,7 @@ for (let i = 0; i < 5; i++) {
 ```
 
 ### Game Simulation
+
 ```javascript
 const tambola = require('tambola');
 
@@ -224,7 +243,7 @@ const drawSequence = tambola.getDrawSequence();
 let markedNumbers = 0;
 for (let i = 0; i < 20; i++) {
   const calledNumber = drawSequence[i];
-  
+
   // Check if number is on ticket
   for (let row = 0; row < 3; row++) {
     for (let col = 0; col < 9; col++) {
@@ -240,6 +259,7 @@ console.log(`Marked ${markedNumbers} numbers so far`);
 ```
 
 ### Ticket Validation
+
 ```javascript
 const tambola = require('tambola');
 
@@ -248,19 +268,19 @@ function validateTicket(ticket) {
   if (!Array.isArray(ticket) || ticket.length !== 3) {
     return false;
   }
-  
+
   // Check each row
   for (let row = 0; row < 3; row++) {
     if (!Array.isArray(ticket[row]) || ticket[row].length !== 9) {
       return false;
     }
-    
+
     const numbersInRow = ticket[row].filter(cell => cell !== 0);
     if (numbersInRow.length !== 5) {
       return false;
     }
   }
-  
+
   return true;
 }
 
@@ -269,6 +289,7 @@ console.log('Ticket is valid:', validateTicket(ticket));
 ```
 
 ### Batch Processing
+
 ```javascript
 const tambola = require('tambola');
 
@@ -288,6 +309,7 @@ console.log(`Generated ${eventTickets.length} tickets`);
 ## Advanced Usage
 
 ### Custom Ticket Analysis
+
 ```javascript
 const tambola = require('tambola');
 
@@ -295,22 +317,22 @@ function analyzeTicket(ticket) {
   const analysis = {
     numbersByColumn: {},
     numbersByRow: {},
-    totalNumbers: 0
+    totalNumbers: 0,
   };
-  
+
   // Analyze by column
   for (let col = 0; col < 9; col++) {
     const numbers = ticket.map(row => row[col]).filter(num => num !== 0);
     analysis.numbersByColumn[col] = numbers;
   }
-  
+
   // Analyze by row
   for (let row = 0; row < 3; row++) {
     const numbers = ticket[row].filter(num => num !== 0);
     analysis.numbersByRow[row] = numbers;
     analysis.totalNumbers += numbers.length;
   }
-  
+
   return analysis;
 }
 
@@ -320,19 +342,20 @@ console.log('Ticket analysis:', analysis);
 ```
 
 ### Performance Testing
+
 ```javascript
 const tambola = require('tambola');
 
 function performanceTest() {
   const iterations = 10000;
-  
+
   // Test ticket generation
   console.time('Ticket Generation');
   for (let i = 0; i < iterations; i++) {
     tambola.generateTicket();
   }
   console.timeEnd('Ticket Generation');
-  
+
   // Test sequence generation
   console.time('Sequence Generation');
   for (let i = 0; i < iterations; i++) {
@@ -347,7 +370,8 @@ performanceTest();
 ---
 
 **Next Steps:**
+
 - [CLI Usage Guide](CLI_GUIDE.md)
 - [Game Rules](GAME_RULES.md)
 - [Testing Guide](TESTING_GUIDE.md)
-- [Contributing Guidelines](CONTRIBUTING.md) 
+- [Contributing Guidelines](CONTRIBUTING.md)

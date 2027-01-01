@@ -1,11 +1,9 @@
-#!/usr/bin/env node
-
 /**
  * @fileoverview Tambola Ticket Generator - Example Usage
- * 
+ *
  * Professional example demonstrating how to use the tambola package
  * to generate tickets and draw sequences with comprehensive analysis.
- * 
+ *
  * @author Vishal Goyal
  * @version 4.4.0
  * @license MIT
@@ -36,32 +34,33 @@ const EXAMPLE_CONFIG = {
 
 /**
  * Formats a ticket row for display
- * 
+ *
  * @param {number[]} row - Ticket row array
  * @returns {string} Formatted row string
- * 
+ *
  * @example
  * const formatted = formatTicketRow([1, 0, 21, 0, 0, 51, 0, 71, 81]);
  * // Returns: " 1 |   | 21 |   |   | 51 |   | 71 | 81"
  */
-const formatTicketRow = (row) => {
-  return row.map(cell => {
-    if (cell === 0) return '  ';
-    return cell.toString().padStart(2, ' ');
-  }).join(' | ');
-};
+const formatTicketRow = row =>
+  row
+    .map(cell => {
+      if (cell === 0) return '  ';
+      return cell.toString().padStart(2, ' ');
+    })
+    .join(' | ');
 
 /**
  * Analyzes ticket statistics
- * 
+ *
  * @param {number[][]} ticket - 3x9 ticket array
- * @returns {Object} Analysis results
- * 
+ * @returns {object} Analysis results
+ *
  * @example
  * const analysis = analyzeTicket(ticket);
  * console.log(analysis.rowStats);
  */
-const analyzeTicket = (ticket) => {
+const analyzeTicket = ticket => {
   const rowStats = ticket.map((row, index) => {
     const numbers = row.filter(cell => cell !== 0);
     return {
@@ -72,7 +71,9 @@ const analyzeTicket = (ticket) => {
   });
 
   const columnStats = EXAMPLE_CONFIG.COLUMN_RANGES.map((range, index) => {
-    const columnNumbers = ticket.map(row => row[index]).filter(cell => cell !== 0);
+    const columnNumbers = ticket
+      .map(row => row[index])
+      .filter(cell => cell !== 0);
     return {
       columnIndex: index + 1,
       range: `${range.min}-${range.max}`,
@@ -86,21 +87,27 @@ const analyzeTicket = (ticket) => {
 
 /**
  * Validates a draw sequence
- * 
+ *
  * @param {number[]} sequence - Array of 90 numbers
- * @returns {Object} Validation results
- * 
+ * @returns {object} Validation results
+ *
  * @example
  * const validation = validateSequence(sequence);
  * console.log(validation.isValid);
  */
-const validateSequence = (sequence) => {
+const validateSequence = sequence => {
   const uniqueNumbers = new Set(sequence);
-  const hasAllNumbers = sequence.length === EXAMPLE_CONFIG.SEQUENCE_LENGTH &&
+  const hasAllNumbers =
+    sequence.length === EXAMPLE_CONFIG.SEQUENCE_LENGTH &&
     uniqueNumbers.size === EXAMPLE_CONFIG.SEQUENCE_LENGTH &&
-    Array.from({ length: EXAMPLE_CONFIG.SEQUENCE_LENGTH }, (_, i) => i + 1).every(n => sequence.includes(n));
+    Array.from(
+      { length: EXAMPLE_CONFIG.SEQUENCE_LENGTH },
+      (_, i) => i + 1
+    ).every(n => sequence.includes(n));
   const hasCorrectSize = uniqueNumbers.size === EXAMPLE_CONFIG.SEQUENCE_LENGTH;
-  const inRange = sequence.every(num => num >= 1 && num <= EXAMPLE_CONFIG.SEQUENCE_LENGTH);
+  const inRange = sequence.every(
+    num => num >= 1 && num <= EXAMPLE_CONFIG.SEQUENCE_LENGTH
+  );
 
   return {
     isValid: hasAllNumbers && hasCorrectSize && inRange,
@@ -113,10 +120,10 @@ const validateSequence = (sequence) => {
 
 /**
  * Displays ticket analysis
- * 
+ *
  * @param {number[][]} ticket - 3x9 ticket array
  */
-const displayTicketAnalysis = (ticket) => {
+const displayTicketAnalysis = ticket => {
   const analysis = analyzeTicket(ticket);
 
   console.log('\n📊 Ticket Statistics:');
@@ -124,34 +131,48 @@ const displayTicketAnalysis = (ticket) => {
 
   // Row statistics
   analysis.rowStats.forEach(({ rowIndex, numberCount, numbers }) => {
-    console.log(`Row ${rowIndex}: ${numberCount} numbers (${numbers.join(', ')})`);
+    console.log(
+      `Row ${rowIndex}: ${numberCount} numbers (${numbers.join(', ')})`
+    );
   });
 
   // Column analysis
   console.log('\nColumn Analysis:');
-  analysis.columnStats.forEach(({ columnIndex, range, numberCount, numbers }) => {
-    console.log(`Column ${columnIndex} (${range}): ${numberCount} numbers [${numbers.join(', ')}]`);
-  });
+  analysis.columnStats.forEach(
+    ({ columnIndex, range, numberCount, numbers }) => {
+      console.log(
+        `Column ${columnIndex} (${range}): ${numberCount} numbers [${numbers.join(', ')}]`
+      );
+    }
+  );
 };
 
 /**
  * Displays sequence analysis
- * 
+ *
  * @param {number[]} sequence - Array of 90 numbers
  */
-const displaySequenceAnalysis = (sequence) => {
+const displaySequenceAnalysis = sequence => {
   const validation = validateSequence(sequence);
 
   console.log('\n🎲 Generated Draw Sequence:');
   console.log('-'.repeat(50));
 
-  console.log(`First ${EXAMPLE_CONFIG.DISPLAY_SEQUENCE_LENGTH}: [${sequence.slice(0, EXAMPLE_CONFIG.DISPLAY_SEQUENCE_LENGTH).join(', ')}]`);
-  console.log(`Last ${EXAMPLE_CONFIG.DISPLAY_LAST_SEQUENCE_LENGTH}:  [${sequence.slice(-EXAMPLE_CONFIG.DISPLAY_LAST_SEQUENCE_LENGTH).join(', ')}]`);
+  console.log(
+    `First ${EXAMPLE_CONFIG.DISPLAY_SEQUENCE_LENGTH}: [${sequence.slice(0, EXAMPLE_CONFIG.DISPLAY_SEQUENCE_LENGTH).join(', ')}]`
+  );
+  console.log(
+    `Last ${EXAMPLE_CONFIG.DISPLAY_LAST_SEQUENCE_LENGTH}:  [${sequence.slice(-EXAMPLE_CONFIG.DISPLAY_LAST_SEQUENCE_LENGTH).join(', ')}]`
+  );
   console.log(`Total numbers: ${sequence.length}`);
 
   console.log('\n✅ Sequence Validation:');
-  console.log(`- Contains all numbers 1-90: ${validation.hasAllNumbers ? 'Yes' : 'No'}`);
-  console.log(`- All numbers in range 1-90: ${validation.inRange ? 'Yes' : 'No'}`);
+  console.log(
+    `- Contains all numbers 1-90: ${validation.hasAllNumbers ? 'Yes' : 'No'}`
+  );
+  console.log(
+    `- All numbers in range 1-90: ${validation.inRange ? 'Yes' : 'No'}`
+  );
   console.log(`- No duplicates: ${validation.hasCorrectSize ? 'Yes' : 'No'}`);
 };
 
@@ -165,7 +186,7 @@ const displayMultipleTickets = () => {
   for (let i = 1; i <= EXAMPLE_CONFIG.MULTIPLE_TICKETS_COUNT; i += 1) {
     console.log(`\nTicket ${i}:`);
     const multiTicket = tambola.generateTicket();
-    
+
     multiTicket.forEach((row, index) => {
       const formattedRow = formatTicketRow(row);
       console.log(`Row ${index + 1}: | ${formattedRow} |`);
@@ -175,7 +196,7 @@ const displayMultipleTickets = () => {
 
 /**
  * Main example function
- * 
+ *
  * Demonstrates comprehensive usage of the tambola package
  */
 const runExample = () => {
@@ -186,7 +207,7 @@ const runExample = () => {
   console.log('='.repeat(50));
 
   const ticket = tambola.generateTicket();
-  
+
   ticket.forEach((row, index) => {
     const formattedRow = formatTicketRow(row);
     console.log(`Row ${index + 1}: | ${formattedRow} |`);
@@ -225,4 +246,4 @@ module.exports = {
   displaySequenceAnalysis,
   displayMultipleTickets,
   runExample,
-}; 
+};

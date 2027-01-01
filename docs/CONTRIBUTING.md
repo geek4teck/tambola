@@ -26,6 +26,7 @@ Thank you for your interest in contributing to the Tambola package! This documen
 ### Quick Start
 
 1. **Fork the repository**
+
    ```bash
    # Fork on GitHub, then clone your fork
    git clone https://github.com/your-username/tambola.git
@@ -33,11 +34,13 @@ Thank you for your interest in contributing to the Tambola package! This documen
    ```
 
 2. **Install dependencies**
+
    ```bash
    npm install
    ```
 
 3. **Run tests**
+
    ```bash
    npm test
    ```
@@ -97,6 +100,7 @@ npm pack
 ### IDE Setup
 
 Recommended VS Code extensions:
+
 - **ESLint**: Code linting
 - **Prettier**: Code formatting
 - **Jest**: Test runner integration
@@ -129,12 +133,15 @@ function validateTicket(ticket) {
 }
 
 // Avoid
-var tambola = require("tambola");
+var tambola = require('tambola');
 var ticket = tambola.generateTicket();
 
-function validateTicket(ticket){
-if(!Array.isArray(ticket)){return false;}
-return ticket.length===3;}
+function validateTicket(ticket) {
+  if (!Array.isArray(ticket)) {
+    return false;
+  }
+  return ticket.length === 3;
+}
 ```
 
 ### File Organization
@@ -183,21 +190,21 @@ describe('generateTicket()', () => {
     // Arrange
     const expectedRows = 3;
     const expectedCols = 9;
-    
+
     // Act
     const ticket = tambola.generateTicket();
-    
+
     // Assert
     expect(ticket).toBeDefined();
     expect(Array.isArray(ticket)).toBe(true);
     expect(ticket.length).toBe(expectedRows);
     expect(ticket[0].length).toBe(expectedCols);
   });
-  
+
   test('should generate different tickets on multiple calls', () => {
     const ticket1 = tambola.generateTicket();
     const ticket2 = tambola.generateTicket();
-    
+
     expect(ticket1).not.toEqual(ticket2);
   });
 });
@@ -235,12 +242,14 @@ npm run test:watch
 ### Before Submitting a PR
 
 1. **Ensure tests pass**
+
    ```bash
    npm test
    npm run test:coverage
    ```
 
 2. **Check code style**
+
    ```bash
    # If ESLint is configured
    npm run lint
@@ -261,6 +270,7 @@ npm run test:watch
 ### PR Guidelines
 
 1. **Title**: Use conventional commit format
+
    ```
    feat: add new ticket validation function
    fix: resolve memory leak in sequence generation
@@ -282,9 +292,11 @@ npm run test:watch
 
 ```markdown
 ## Description
+
 Brief description of changes
 
 ## Type of Change
+
 - [ ] Bug fix
 - [ ] New feature
 - [ ] Documentation update
@@ -292,12 +304,14 @@ Brief description of changes
 - [ ] Refactoring
 
 ## Testing
+
 - [ ] All tests pass
 - [ ] Coverage maintained at 80%+
 - [ ] CLI functionality tested
 - [ ] Example script tested
 
 ## Checklist
+
 - [ ] Code follows style guidelines
 - [ ] Documentation updated
 - [ ] Tests added for new functionality
@@ -328,46 +342,59 @@ Brief description of changes
 ### Issue Templates
 
 #### Bug Report Template
+
 ```markdown
 ## Bug Description
+
 Clear description of the bug
 
 ## Steps to Reproduce
+
 1. Step 1
 2. Step 2
 3. Step 3
 
 ## Expected Behavior
+
 What should happen
 
 ## Actual Behavior
+
 What actually happens
 
 ## Environment
+
 - Node.js version:
 - npm version:
 - Operating system:
 - Package version:
 
 ## Additional Information
+
 Error messages, logs, etc.
 ```
 
 #### Feature Request Template
+
 ```markdown
 ## Feature Description
+
 Clear description of the requested feature
 
 ## Use Cases
+
 How this feature would be used
 
 ## Benefits
+
 Why this feature is valuable
 
 ## Implementation Ideas
+
 Optional suggestions for implementation
 
 ## Alternatives Considered
+
 Other approaches that were considered
 ```
 
@@ -376,6 +403,7 @@ Other approaches that were considered
 ### Version Management
 
 We follow [Semantic Versioning](https://semver.org/):
+
 - **Major**: Breaking changes
 - **Minor**: New features (backward compatible)
 - **Patch**: Bug fixes (backward compatible)
@@ -383,6 +411,7 @@ We follow [Semantic Versioning](https://semver.org/):
 ### Release Checklist
 
 1. **Update version**
+
    ```bash
    npm version patch  # or minor/major
    ```
@@ -393,12 +422,14 @@ We follow [Semantic Versioning](https://semver.org/):
    - Update changelog
 
 3. **Run full test suite**
+
    ```bash
    npm test
    npm run test:coverage
    ```
 
 4. **Test CLI functionality**
+
    ```bash
    npm run cli -- --version
    npm run cli -- ticket
@@ -406,6 +437,7 @@ We follow [Semantic Versioning](https://semver.org/):
    ```
 
 5. **Build and test package**
+
    ```bash
    npm pack
    npm install ./tambola-*.tgz
@@ -419,6 +451,7 @@ We follow [Semantic Versioning](https://semver.org/):
 ### Automated Releases
 
 The project uses GitHub Actions for automated releases:
+
 - Tests run on multiple Node.js versions
 - Coverage reports are generated
 - Security audits are performed
@@ -463,6 +496,7 @@ The project uses GitHub Actions for automated releases:
 ### Mentorship
 
 New contributors are welcome! We provide:
+
 - Code review with constructive feedback
 - Documentation for getting started
 - Examples and templates
@@ -473,6 +507,7 @@ New contributors are welcome! We provide:
 ### Contributors
 
 All contributors are recognized in:
+
 - GitHub contributors list
 - Package documentation
 - Release notes
@@ -481,6 +516,7 @@ All contributors are recognized in:
 ### Contribution Types
 
 We value all types of contributions:
+
 - **Code**: Bug fixes, new features, improvements
 - **Documentation**: Guides, examples, API docs
 - **Testing**: Test cases, coverage improvements
@@ -491,4 +527,4 @@ We value all types of contributions:
 
 **Thank you for contributing to Tambola!**
 
-Your contributions help make this package better for everyone in the community. 
+Your contributions help make this package better for everyone in the community.
