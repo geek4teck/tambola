@@ -9,6 +9,8 @@
  * @license MIT
  */
 
+const { ticketsToHtml } = require('./lib/html.js');
+
 // Constants for game configuration
 const TICKET_CONFIG = {
   ROWS: 3,
@@ -343,6 +345,7 @@ const getDrawSequence = () =>
 // Export public API
 module.exports = {
   generateTicket,
+  ticketsToHtml,
   generateStrip,
   getDrawSequence,
 };

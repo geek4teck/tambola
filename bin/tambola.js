@@ -19,7 +19,7 @@ const CLI_CONFIG = {
   MIN_COUNT: 1,
   MAX_COUNT: 100,
   DEFAULT_COUNT: 1,
-  SUPPORTED_TICKET_FORMATS: ['table', 'json', 'csv'],
+  SUPPORTED_TICKET_FORMATS: ['table', 'json', 'csv', 'html'],
   SUPPORTED_SEQUENCE_FORMATS: ['array', 'json', 'csv'],
   DEFAULT_TICKET_FORMAT: 'table',
   DEFAULT_SEQUENCE_FORMAT: 'array',
@@ -56,7 +56,9 @@ Commands:
 
 Options for ticket and strip commands:
   --count, -c <number>    Number of tickets or strips (1-100, default: 1)
-  --format, -f <format>   Output format: table, json, csv (default: table)
+  --format, -f <format>   Output format: table, json, csv, html (default: table)
+                          html is a page to print, 6 tickets on each sheet
+  --title, -t <text>      Text on every ticket, for the html format
   --columns <layout>      Column ranges: 1-10 (1-10, 11-20 ... 81-90, default)
                           or 1-9 (1-9, 10-19 ... 80-90)
   --pretty, -p           Pretty print JSON output
@@ -74,6 +76,8 @@ Examples:
   tambola ticket -f json -p        # Generate 1 ticket in pretty JSON
   tambola ticket --columns 1-9     # Use 1-9, 10-19 ... 80-90 columns
   tambola strip                    # Generate 6 tickets that use 1-90 once
+  tambola strip -c 10 -f html -t "Diwali Party" -o tickets.html
+                                   # Make a page with 60 tickets to print
   tambola sequence -c 3            # Generate 3 draw sequences
   tambola sequence -f csv -o draw.csv  # Save sequence to CSV file
 
@@ -86,7 +90,7 @@ For more information, visit: https://github.com/geek4teck/tambola
  * @param {string[]} args - Command line arguments
  * @param {string} command - The main command (ticket/sequence)
  * @returns {object} Parsed options object
- * @throws {Error} If --output or --columns is not given a usable value
+ * @throws {Error} If --output, --columns or --title is not given a usable value
  *
  * @example
  * const options = parseOptions(['-c', '5', '-f', 'json'], 'ticket');
@@ -135,6 +139,14 @@ const parseOptions = (args, command) => {
       case '-p':
         options.pretty = true;
         break;
+      case '--title':
+      case '-t':
+        if (!nextArg) {
+          throw new Error('--title needs a value');
+        }
+        options.title = nextArg;
+        i += 1; // Skip next argument
+        break;
       case '--output':
       case '-o':
         if (nextArg) {
@@ -182,6 +194,10 @@ const validateOptions = (options, command) => {
 
   if (isSequence && options.columns) {
     throw new Error('--columns only applies to tickets and strips');
+  }
+
+  if (options.title && options.format !== 'html') {
+    throw new Error('--title only applies to the html format');
   }
 
   // Validate format based on command
@@ -312,6 +328,9 @@ const generateTickets = options => {
         : JSON.stringify(jsonData);
     }
 
+    case 'html':
+      return tambola.ticketsToHtml(tickets, { title: options.title });
+
     case 'csv':
       if (options.count === 1) {
         return formatTicketAsCSV(tickets[0]);
@@ -346,6 +365,10 @@ const generateStrips = options => {
     return options.pretty
       ? JSON.stringify(jsonData, null, 2)
       : JSON.stringify(jsonData);
+  }
+
+  if (options.format === 'html') {
+    return tambola.ticketsToHtml(strips.flat(), { title: options.title });
   }
 
   const tickets = strips.flatMap((strip, stripIndex) =>

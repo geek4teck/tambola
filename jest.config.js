@@ -10,6 +10,7 @@ module.exports = {
   collectCoverageFrom: [
     'index.js',
     'bin/**/*.js',
+    'lib/**/*.js',
     'example.js',
     '!**/node_modules/**',
     '!**/coverage/**',
