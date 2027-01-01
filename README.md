@@ -19,6 +19,7 @@ Tambola is also called Housie, or 90-ball bingo.
 - Two column layouts: 1-10, 11-20 ... 81-90 or 1-9, 10-19 ... 80-90
 - Command line output as a table, JSON, CSV or a page to print
 - TypeScript types included
+- Repeatable tickets and draws from a seed
 - No dependencies
 
 ## Install
@@ -125,6 +126,25 @@ const html = tambola.ticketsToHtml(tambola.generateStrip(), {
   that share no numbers, use `generateStrip()`.
 - Numbers come from `Math.random()`. That is fine for parties and fundraisers,
   but not for regulated gambling.
+
+## Repeat the same tickets
+
+With a seed you get the same tickets and draw again, for example to reprint a
+lost sheet:
+
+```javascript
+const game = tambola.withSeed('diwali-2027');
+
+const strip = game.generateStrip();
+const sequence = game.getDrawSequence();
+```
+
+```bash
+npx tambola strip -c 10 --seed diwali-2027
+```
+
+Anyone who knows the seed can work out the tickets and the draw, so keep it
+private until the game is over.
 
 ## Documentation
 

@@ -54,3 +54,15 @@ export function checkTicket(
 
 /** Returns the numbers from 1 to 90 in random order. */
 export function getDrawSequence(): number[];
+
+export interface SeededGenerators {
+  generateTicket(options?: TicketOptions): Ticket;
+  generateStrip(options?: TicketOptions): Strip;
+  getDrawSequence(): number[];
+}
+
+/**
+ * Makes tickets and draws that can be repeated: the same seed gives the same
+ * results in the same order. Keep the seed private until the game is over.
+ */
+export function withSeed(seed: string | number): SeededGenerators;

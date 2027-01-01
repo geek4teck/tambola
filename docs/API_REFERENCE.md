@@ -14,6 +14,7 @@ The Tambola package provides a robust API for generating standard Tambola/Housie
   - [generateStrip()](#generatestrip)
   - [checkTicket()](#checkticket)
   - [getDrawSequence()](#getdrawsequence)
+  - [withSeed()](#withseed)
 - [Data Structures](#data-structures)
 - [Error Handling](#error-handling)
 - [Performance Considerations](#performance-considerations)
@@ -230,6 +231,36 @@ console.log(sequence);
 console.log(sequence.length); // 90
 ```
 
+### withSeed()
+
+Makes tickets and draws that can be repeated.
+
+**Signature:** `withSeed(seed: string | number): { generateTicket, generateStrip, getDrawSequence }`
+
+**Parameters:**
+
+- `seed`: any text or finite number. `42` and `'42'` are the same seed
+
+**Returns:** An object with the same functions as the package. The same seed, with the same calls in the same order, always gives the same results
+
+**Throws:** `TypeError` if `seed` is anything else
+
+**Description:**
+
+- Each call to `withSeed()` starts again from the beginning
+- Anyone who knows the seed can work out the results, so keep it private until the game is over
+- The functions that do not use a seed stay random
+
+**Example:**
+
+```javascript
+const game = tambola.withSeed('diwali-2027');
+const first = game.generateTicket();
+const second = game.generateTicket(); // another ticket
+
+const again = tambola.withSeed('diwali-2027').generateTicket(); // same as first
+```
+
 ## Data Structures
 
 ### Ticket Format
@@ -263,6 +294,7 @@ Draw sequences are 1D arrays containing all numbers 1-90 in random order:
 
 ### Exceptions
 
+- `withSeed()` throws a `TypeError` if the seed is not a string or a finite number
 - `generateTicket()` and `generateStrip()` throw a `RangeError` if `options.columns` is not `'1-10'` or `'1-9'`
 - `ticketsToHtml()` throws a `TypeError` if it does not get a list of tickets
 - `getDrawSequence()` takes no input and does not throw

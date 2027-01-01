@@ -61,12 +61,14 @@ Options for ticket and strip commands:
   --title, -t <text>      Text on every ticket, for the html format
   --columns <layout>      Column ranges: 1-10 (1-10, 11-20 ... 81-90, default)
                           or 1-9 (1-9, 10-19 ... 80-90)
+  --seed <text>           Get the same output again for the same text
   --pretty, -p           Pretty print JSON output
   --output, -o <file>    Save output to file
 
 Options for sequence command:
   --count, -c <number>    Number of sequences to generate (1-100, default: 1)
   --format, -f <format>   Output format: array, json, csv (default: array)
+  --seed <text>           Get the same output again for the same text
   --pretty, -p           Pretty print JSON output
   --output, -o <file>    Save output to file
 
@@ -83,6 +85,21 @@ Examples:
 
 For more information, visit: https://github.com/geek4teck/tambola
 `;
+
+/**
+ * Checks that an option is followed by a value
+ *
+ * @param {string} value - The argument after the option
+ * @param {string} message - Error text if the value is missing
+ * @returns {string} The value
+ * @throws {Error} If the value is missing or is another option
+ */
+const requireValue = (value, message) => {
+  if (!value || value.startsWith('-')) {
+    throw new Error(message);
+  }
+  return value;
+};
 
 /**
  * Parses command line arguments into structured options
@@ -129,10 +146,14 @@ const parseOptions = (args, command) => {
         }
         break;
       case '--columns':
-        if (!nextArg || nextArg.startsWith('-')) {
-          throw new Error('--columns needs a value: 1-10 or 1-9');
-        }
-        options.columns = nextArg;
+        options.columns = requireValue(
+          nextArg,
+          '--columns needs a value: 1-10 or 1-9'
+        );
+        i += 1; // Skip next argument
+        break;
+      case '--seed':
+        options.seed = requireValue(nextArg, '--seed needs a value');
         i += 1; // Skip next argument
         break;
       case '--pretty':
@@ -296,6 +317,15 @@ const saveToFile = (content, filename) => {
 };
 
 /**
+ * Picks normal or repeatable generators
+ *
+ * @param {object} options - CLI options
+ * @returns {object} The package, or the same functions using options.seed
+ */
+const generatorsFor = options =>
+  options.seed === undefined ? tambola : tambola.withSeed(options.seed);
+
+/**
  * Generates and formats tickets based on options
  *
  * @param {object} options - CLI options
@@ -305,8 +335,9 @@ const saveToFile = (content, filename) => {
  * const output = generateTickets({ count: 2, format: 'json', pretty: true });
  */
 const generateTickets = options => {
+  const generators = generatorsFor(options);
   const tickets = Array.from({ length: options.count }, () =>
-    tambola.generateTicket({ columns: options.columns })
+    generators.generateTicket({ columns: options.columns })
   );
 
   switch (options.format) {
@@ -356,8 +387,9 @@ const generateTickets = options => {
  * const output = generateStrips({ count: 1, format: 'table' });
  */
 const generateStrips = options => {
+  const generators = generatorsFor(options);
   const strips = Array.from({ length: options.count }, () =>
-    tambola.generateStrip({ columns: options.columns })
+    generators.generateStrip({ columns: options.columns })
   );
 
   if (options.format === 'json') {
@@ -410,8 +442,9 @@ const generateStrips = options => {
  * const output = generateSequences({ count: 2, format: 'json', pretty: true });
  */
 const generateSequences = options => {
+  const generators = generatorsFor(options);
   const sequences = Array.from({ length: options.count }, () =>
-    tambola.getDrawSequence()
+    generators.getDrawSequence()
   );
 
   switch (options.format) {
