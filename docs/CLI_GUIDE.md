@@ -160,7 +160,7 @@ tambola sequence -f csv -o draw.csv
 
 ### Count Option (`-c, --count`)
 
-Specifies the number of items to generate.
+Specifies the number of items to generate. Long options also accept the `--count=5` form.
 
 **Valid Range:** 1-100
 **Default:** 1

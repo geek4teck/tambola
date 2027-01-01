@@ -26,6 +26,14 @@ describe('CLI Module Coverage Tests', () => {
   });
 
   describe('parseOptions', () => {
+    test('should accept --name=value form, splitting at the first =', () => {
+      const args = ['ticket', '--count=5', '--title=A=B'];
+      const options = parseOptions(args, 'ticket');
+
+      expect(options.count).toBe(5);
+      expect(options.title).toBe('A=B');
+    });
+
     test('should parse default options for ticket command', () => {
       const args = ['ticket'];
       const options = parseOptions(args, 'ticket');
