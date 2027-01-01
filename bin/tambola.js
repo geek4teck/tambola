@@ -136,6 +136,8 @@ const parseOptions = (args, command) => {
         if (nextArg && !Number.isNaN(Number(nextArg))) {
           options.count = Number(nextArg);
           i += 1; // Skip next argument
+        } else {
+          console.warn(`Expected a number after ${arg}`);
         }
         break;
       case '--format':
@@ -181,7 +183,9 @@ const parseOptions = (args, command) => {
         }
         break;
       default:
-        // Ignore unknown options
+        if (arg.startsWith('-')) {
+          console.warn(`Unknown option: ${arg}`);
+        }
         break;
     }
   }
