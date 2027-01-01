@@ -1,9 +1,29 @@
 :root {
+  color-scheme: light;
   --ink: #14263d;
   --muted: #4a5d75;
   --line: #c3d0df;
   --navy: #1f3a5f;
   --tint: #eef3f9;
+  --surface: #fff;
+  --hover: #dbe6f2;
+  --primary: #1f3a5f;
+  --primary-hover: #14263d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --ink: #e8eff7;
+    --muted: #b8c7da;
+    --line: #3d526e;
+    --navy: #9fc2ee;
+    --tint: #101a28;
+    --surface: #1a2839;
+    --hover: #24364d;
+    --primary: #2f5b96;
+    --primary-hover: #3a6cab;
+  }
 }
 
 * {
@@ -82,7 +102,7 @@ input[type='number'] {
   min-height: 44px;
   padding: 8px 12px;
   color: inherit;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid #7d8ea3;
   border-radius: 6px;
   font: inherit;
@@ -133,7 +153,7 @@ button {
   min-height: 44px;
   padding: 8px 16px;
   color: var(--navy);
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--navy);
   border-radius: 6px;
   font: inherit;
@@ -142,17 +162,17 @@ button {
 }
 
 button:hover {
-  background: #dbe6f2;
+  background: var(--hover);
 }
 
 .primary {
   flex: 1 0 100%;
   color: #fff;
-  background: var(--navy);
+  background: var(--primary);
 }
 
 .primary:hover {
-  background: #14263d;
+  background: var(--primary-hover);
 }
 
 :focus-visible {
