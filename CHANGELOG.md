@@ -6,6 +6,26 @@ Notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [4.5.0] - 2027-01-01
+
+### Added
+
+- Print tickets: `-f html` on the command line and `ticketsToHtml()` in code make
+  a page with 6 tickets on each sheet of A4 or US Letter paper. `--title` puts
+  your event name on every ticket.
+- A free [ticket maker web page](https://geek4teck.github.io/tambola/) for people
+  who do not write code.
+- `checkTicket()` finds the call that completed early five, each row, the corners
+  and the full house.
+- `withSeed()` and `--seed` give the same tickets and draws again, for example to
+  reprint a lost sheet.
+- TypeScript types.
+
+### Changed
+
+- New versions are published to npm from GitHub Actions, and are tested on
+  Node.js 24 as well.
+
 ## [4.4.0] - 2026-12-31
 
 ### Added
@@ -49,7 +69,8 @@ Notable changes to this project are listed here. The format follows
 Versions before 4.2.0 are listed on
 [npm](https://www.npmjs.com/package/tambola?activeTab=versions).
 
-[Unreleased]: https://github.com/geek4teck/tambola/compare/v4.4.0...master
+[Unreleased]: https://github.com/geek4teck/tambola/compare/v4.5.0...master
+[4.5.0]: https://github.com/geek4teck/tambola/releases/tag/v4.5.0
 [4.4.0]: https://github.com/geek4teck/tambola/releases/tag/v4.4.0
 [4.3.0]: https://github.com/geek4teck/tambola/releases/tag/v4.3.0
 [4.2.0]: https://github.com/geek4teck/tambola/releases/tag/v4.2.0
