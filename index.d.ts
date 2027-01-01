@@ -1,0 +1,23 @@
+/** A ticket: 3 rows of 9 cells. A 0 is a blank square. */
+export type Ticket = number[][];
+
+/** 6 tickets that use every number from 1 to 90 exactly once. */
+export type Strip = Ticket[];
+
+export interface TicketOptions {
+  /**
+   * Column ranges: '1-10' (1-10, 11-20 ... 81-90) or
+   * '1-9' (1-9, 10-19 ... 80-90).
+   * @default '1-10'
+   */
+  columns?: '1-10' | '1-9';
+}
+
+/** Makes one ticket with 15 numbers, 5 in each row. */
+export function generateTicket(options?: TicketOptions): Ticket;
+
+/** Makes 6 tickets that use every number from 1 to 90 exactly once. */
+export function generateStrip(options?: TicketOptions): Strip;
+
+/** Returns the numbers from 1 to 90 in random order. */
+export function getDrawSequence(): number[];
