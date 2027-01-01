@@ -99,6 +99,19 @@
           <button id="save" type="button">Save as a file</button>
           <button type="submit">New numbers</button>
         </div>
+        <label class="field" for="code">
+          Ticket code
+          <input
+            id="code"
+            type="text"
+            maxlength="64"
+            aria-describedby="code-help"
+          />
+        </label>
+        <small id="code-help">
+          Keep this code to reprint your tickets. Enter it again with the same
+          ticket type, number of tickets and column layout.
+        </small>
         <p id="status" role="status"></p>
       </form>
 

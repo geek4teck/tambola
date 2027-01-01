@@ -1,7 +1,7 @@
 // The ticket maker page. tambola.js is built from the package by build.js.
 
 (() => {
-  const { generateStrip, generateTicket, ticketsToHtml } = window.tambola;
+  const { withSeed, ticketsToHtml } = window.tambola;
   const TICKETS_PER_SHEET = 6;
   const PREVIEW_WIDTH = 800;
   const PREVIEW_HEIGHT = 1130;
@@ -10,6 +10,9 @@
   const form = byId('form');
   const title = byId('title');
   const count = byId('count');
+  const code = byId('code');
+  const newCode = () =>
+    crypto.getRandomValues(new Uint32Array(1))[0].toString(36).padStart(7, '0');
   const preview = byId('preview');
   const status = byId('status');
   let tickets = [];
@@ -29,14 +32,16 @@
   const makeTickets = () => {
     if (!form.reportValidity()) return;
 
+    if (!code.value.trim()) code.value = newCode();
+    const game = withSeed(code.value.trim());
     const wanted = Number(count.value);
     const options = { columns: chosen('columns') };
     tickets =
       chosen('kind') === 'strips'
         ? Array.from({ length: Math.ceil(wanted / TICKETS_PER_SHEET) }, () =>
-            generateStrip(options)
+            game.generateStrip(options)
           ).flat()
-        : Array.from({ length: wanted }, () => generateTicket(options));
+        : Array.from({ length: wanted }, () => game.generateTicket(options));
 
     const sheets = Math.ceil(tickets.length / TICKETS_PER_SHEET);
     status.textContent = `${tickets.length} ${tickets.length === 1 ? 'ticket' : 'tickets'} on ${sheets} ${sheets === 1 ? 'sheet' : 'sheets'} of paper`;
@@ -52,10 +57,17 @@
 
   form.addEventListener('submit', event => {
     event.preventDefault();
+    code.value = newCode();
     makeTickets();
   });
   form.addEventListener('change', event => {
     if (event.target !== title) makeTickets();
+  });
+  code.addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      makeTickets();
+    }
   });
   // A new name keeps the same numbers
   title.addEventListener('input', showPreview);
