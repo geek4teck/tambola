@@ -92,6 +92,9 @@ values of the tickets.
 
 ## Use it from the command line
 
+Unknown options and nonnumeric counts produce warnings on stderr. The command
+continues with the other options, so you can still pipe JSON or CSV to another program.
+
 ```bash
 npx tambola ticket                         # one ticket as a table
 npx tambola ticket -c 5 -f json            # five tickets as JSON

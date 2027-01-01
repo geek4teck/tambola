@@ -178,7 +178,20 @@ describe('CLI Tests', () => {
     test('should handle invalid options gracefully', async () => {
       const result = await runCLI(['ticket', '--invalid']);
 
-      expect(result.code).toBe(0); // Should still work, just ignore invalid option
+      expect(result.code).toBe(0);
+      expect(result.stderr).toContain('Unknown option: --invalid');
+    });
+
+    test.each([
+      [['--cuont', '5'], 'Unknown option: --cuont'],
+      [['--count', 'many'], 'Expected a number after --count'],
+      [['-c'], 'Expected a number after -c'],
+    ])('warns on stderr and keeps JSON valid for %j', async (args, warning) => {
+      const result = await runCLI(['ticket', ...args, '--format', 'json']);
+
+      expect(result.code).toBe(0);
+      expect(result.stderr.trim()).toBe(warning);
+      expect(() => JSON.parse(result.stdout)).not.toThrow();
     });
   });
 });
