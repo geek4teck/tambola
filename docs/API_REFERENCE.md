@@ -487,5 +487,4 @@ performanceTest();
 
 - [CLI Usage Guide](CLI_GUIDE.md)
 - [Game Rules](GAME_RULES.md)
-- [Testing Guide](TESTING_GUIDE.md)
 - [Contributing Guidelines](CONTRIBUTING.md)
