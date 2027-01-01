@@ -46,7 +46,7 @@ The Tambola package is a robust, well-tested Node.js module for generating stand
 - ✅ **Two Column Layouts**: 1-10, 11-20 ... 81-90 or 1-9, 10-19 ... 80-90
 - ✅ **High Performance**: Generates 1000+ tickets per second
 - ✅ **Zero Dependencies**: Lightweight and fast
-- ✅ **Comprehensive Testing**: Runs on Node.js 16, 18, 20 and 22 for every change
+- ✅ **Comprehensive Testing**: Runs on Node.js 16, 18, 20, 22 and 24 for every change
 - ✅ **CLI Support**: Command-line interface for quick generation
 - ✅ **Multiple Formats**: JSON, CSV, and table output formats
 - ✅ **Cross-Platform**: Works on all Node.js platforms
