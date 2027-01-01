@@ -1,0 +1,194 @@
+:root {
+  --ink: #14263d;
+  --muted: #4a5d75;
+  --line: #c3d0df;
+  --navy: #1f3a5f;
+  --tint: #eef3f9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--tint);
+  font:
+    16px/1.5 system-ui,
+    'Segoe UI',
+    Roboto,
+    Arial,
+    sans-serif;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 24px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+.intro p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.preview {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+#frame-box {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+/* As wide as a sheet of paper. app.js scales it to the space there is */
+iframe {
+  display: block;
+  width: 800px;
+  height: 1130px;
+  border: 0;
+  transform-origin: 0 0;
+}
+
+form {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+}
+
+input[type='text'],
+input[type='number'] {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #7d8ea3;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 400;
+}
+
+fieldset {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-weight: 600;
+}
+
+fieldset label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+input[type='radio'] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--navy);
+}
+
+small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+button {
+  min-height: 44px;
+  padding: 8px 16px;
+  color: var(--navy);
+  background: #fff;
+  border: 1px solid var(--navy);
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #dbe6f2;
+}
+
+.primary {
+  flex: 1 0 100%;
+  color: #fff;
+  background: var(--navy);
+}
+
+.primary:hover {
+  background: #14263d;
+}
+
+:focus-visible {
+  outline: 3px solid #e08a00;
+  outline-offset: 2px;
+}
+
+#status {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--muted);
+}
+
+footer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 24px 32px;
+  color: var(--muted);
+}
+
+footer p {
+  margin: 0 0 8px;
+}
+
+footer a {
+  margin-right: 16px;
+  color: var(--navy);
+}
+
+@media (max-width: 760px) {
+  main {
+    display: block;
+    padding: 24px 16px;
+  }
+
+  form {
+    margin: 24px 0;
+  }
+}

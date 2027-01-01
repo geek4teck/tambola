@@ -149,3 +149,6 @@ pnpm-lock.yaml
 
 # Local configuration files
 .local
+
+# Web page build
+_site/

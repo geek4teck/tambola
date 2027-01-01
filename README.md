@@ -8,6 +8,9 @@
 Generate Tambola tickets and draw sequences in Node.js or from the command line.
 Tambola is also called Housie, or 90-ball bingo.
 
+**Just need tickets?** Make and print them in your browser with the
+[free ticket maker](https://geek4teck.github.io/tambola/).
+
 ![A Tambola ticket with 3 rows, 9 columns and 15 numbers](https://raw.githubusercontent.com/geek4teck/tambola/master/docs/images/ticket.png)
 
 - Every ticket has 15 numbers, 5 in each row and 1 to 3 in each column

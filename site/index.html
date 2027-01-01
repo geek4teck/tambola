@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Tambola ticket maker: print Housie and bingo tickets</title>
+    <meta
+      name="description"
+      content="Make Tambola (Housie, 90-ball bingo) tickets with your event name and print them, 6 on each sheet. Free, no sign-up, works in your browser."
+    />
+    <link rel="canonical" href="https://geek4teck.github.io/tambola/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free Tambola ticket maker" />
+    <meta
+      property="og:description"
+      content="Make Tambola, Housie and 90-ball bingo tickets with your event name and print them."
+    />
+    <meta property="og:url" content="https://geek4teck.github.io/tambola/" />
+    <meta
+      property="og:image"
+      content="https://raw.githubusercontent.com/geek4teck/tambola/master/docs/images/social-preview.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <section class="intro">
+        <h1>Tambola ticket maker</h1>
+        <p>
+          Print Tambola tickets for your party, 6 on each sheet. Free, with no
+          sign-up.
+        </p>
+      </section>
+
+      <form id="form" autocomplete="off">
+        <label class="field" for="title">
+          Event name
+          <input
+            id="title"
+            type="text"
+            maxlength="60"
+            placeholder="Diwali Party"
+          />
+        </label>
+
+        <label class="field" for="count">
+          Number of tickets
+          <input
+            id="count"
+            type="number"
+            inputmode="numeric"
+            min="1"
+            max="600"
+            step="1"
+            value="12"
+            required
+          />
+        </label>
+
+        <fieldset>
+          <legend>Kind of tickets</legend>
+          <label>
+            <input type="radio" name="kind" value="strips" checked />
+            <span>
+              Sheets of 6
+              <small
+                >Each sheet uses every number from 1 to 90 once. The count is
+                rounded up to full sheets.</small
+              >
+            </span>
+          </label>
+          <label>
+            <input type="radio" name="kind" value="tickets" />
+            <span>
+              Single tickets
+              <small>Every ticket is random.</small>
+            </span>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Numbers in each column</legend>
+          <label>
+            <input type="radio" name="columns" value="1-10" checked />
+            <span>1-10, 11-20 ... 81-90</span>
+          </label>
+          <label>
+            <input type="radio" name="columns" value="1-9" />
+            <span>1-9, 10-19 ... 80-90</span>
+          </label>
+        </fieldset>
+
+        <div class="actions">
+          <button id="print" class="primary" type="button">
+            Print tickets
+          </button>
+          <button id="save" type="button">Save as a file</button>
+          <button type="submit">New numbers</button>
+        </div>
+        <p id="status" role="status"></p>
+      </form>
+
+      <section class="preview" aria-label="Preview">
+        <div id="frame-box">
+          <iframe id="preview" title="Tickets to print"></iframe>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Your tickets are made in your browser. Nothing is uploaded or saved.
+      </p>
+      <p>
+        <a
+          href="https://github.com/geek4teck/tambola/blob/master/docs/GAME_RULES.md"
+          >How to play</a
+        >
+        <a href="https://github.com/geek4teck/tambola">Source code</a>
+        <a href="https://www.npmjs.com/package/tambola">npm package</a>
+      </p>
+    </footer>
+
+    <script src="tambola.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

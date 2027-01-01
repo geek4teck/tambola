@@ -122,6 +122,10 @@ module.exports = {
       },
     },
     {
+      files: ['site/app.js'],
+      env: { browser: true, node: false },
+    },
+    {
       files: ['example.js'],
       rules: {
         'no-console': 'off',
