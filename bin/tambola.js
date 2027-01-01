@@ -126,9 +126,17 @@ const parseOptions = (args, command) => {
     output: null,
   };
 
-  for (let i = 1; i < args.length; i += 1) {
-    const arg = args[i];
-    const nextArg = args[i + 1];
+  // Split "--name=value" into "--name", "value" (first "=" only)
+  const argv = args.flatMap((a) => {
+    const eq = a.indexOf('=');
+    return a.startsWith('--') && eq > 0
+      ? [a.slice(0, eq), a.slice(eq + 1)]
+      : [a];
+  });
+
+  for (let i = 1; i < argv.length; i += 1) {
+    const arg = argv[i];
+    const nextArg = argv[i + 1];
 
     switch (arg) {
       case '--count':
